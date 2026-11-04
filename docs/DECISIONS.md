@@ -2,6 +2,24 @@
 
 Short ADR log. Newest entries go at the top. A decision that changes behavior must also update the affected spec document.
 
+## ADR-016 — Docker for development, demo, and dev container
+
+- **Date:** 2026-11-03
+- **Status:** Accepted
+- **Context:** The developer machine, the VS Code environment, and the demo server must run the same Node and server versions. The app is a static bundle, so this is packaging, not a new tier.
+- **Decision:**
+  - Multi-stage `Dockerfile`: `node:24-alpine` for `deps`/`build`/`dev`, `nginxinc/nginx-unprivileged:1.31-alpine` for `runtime`.
+  - `docker compose` profiles: `dev` (Vite, port 5173) and `demo` (nginx, port 8080). Both publish to `127.0.0.1` only.
+  - Security headers and the CSP live in `nginx/security-headers.conf` and are applied only by nginx; the Vite dev server stays free of CSP so HMR works.
+  - No CI and no registry: the image is published manually (`docker save` / `docker load` or a repository copy).
+  - `.devcontainer/devcontainer.json` reuses the `dev` stage with `remoteUser: node`.
+- **Consequences:**
+  - Containerization does **not** reopen ADR-001: nginx serves static files, there is no application server, no proxy to Open-Meteo, and no secret in the image.
+  - The demo URL carries `:8080`, a direct consequence of running nginx as a non-root user. TLS terminates in a host-side reverse proxy.
+  - The dev service needs an anonymous volume on `/app/node_modules`; without it the bind mount hides the installed dependencies.
+  - `VITE_*` variables, if ever introduced, are public. Nothing secret may be passed as a build argument.
+  - Builds run with `sudo` on this machine until the user joins the `docker` group, so the layer cache is root-owned.
+
 ## ADR-015 — Two-tier cache: 24 h geocoding, 10 min forecast
 
 - **Date:** 2026-11-02

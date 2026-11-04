@@ -11,6 +11,7 @@ This directory is the specification for the WeatherApp web client. Documents are
 | [`ARCHITECTURE.md`](./ARCHITECTURE.md) | creating files, choosing state, or implementing the 48-hour window |
 | [`UX.md`](./UX.md) | building screens, components, copy, states, or accessibility |
 | [`TESTING.md`](./TESTING.md) | adding tests, fixtures, or a test runner |
+| [`DEPLOYMENT.md`](./DEPLOYMENT.md) | building, running, or publishing the containers |
 | [`ROADMAP.md`](./ROADMAP.md) | picking the next task or checking whether a phase is done |
 | [`DECISIONS.md`](./DECISIONS.md) | questioning an existing technical choice |
 | [`fixtures/README.md`](./fixtures/README.md) | using or regenerating API fixtures |

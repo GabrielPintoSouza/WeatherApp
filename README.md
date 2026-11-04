@@ -15,6 +15,28 @@ For the full specification, see the [`docs/`](docs/) directory. The entry point 
 - The weather outlook can be refreshed by the user.
 - Units are metric only: °C, km/h, mm, %.
 
+## Running it
+
+The app is a static bundle; the container only packages it. Both paths need Node 24+ or Docker.
+
+### Locally
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+```
+
+### With Docker
+
+```bash
+sudo docker compose --profile dev up --build          # hot reload on http://localhost:5173
+sudo docker compose --profile demo up --build -d      # production build on http://localhost:8080
+```
+
+`sudo` is only needed while your user is not in the `docker` group. Both ports are published to `127.0.0.1`. The VS Code dev container reuses the `dev` stage: **Reopen in Container**.
+
+Full instructions, verification commands, and troubleshooting: [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
+
 ## Data and licence
 
 Weather data by [Open-Meteo.com](https://open-meteo.com/), licensed under [CC BY 4.0](https://open-meteo.com/en/licence). This project uses the free tier, which is limited to non-commercial use.

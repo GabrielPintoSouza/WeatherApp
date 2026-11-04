@@ -2,9 +2,11 @@
 
 ## Status
 
-- Specification is written and uses **Open-Meteo**; the app is **not scaffolded** yet (no `package.json`, `src/`, or tooling).
-- `README.md` describes the product; `docs/` is the source of truth for behavior.
-- Verify files and scripts before running anything. Update this section as soon as scaffolding lands.
+- **Scaffolded.** React 19 + Vite 8 + TypeScript 7, npm, oxlint, Prettier.
+- The app is a shell: header, tagline, and the idle empty state from `docs/UX.md` §3.1. Search, API client, and the 48-hour timeline land in Phases 2–6 of `docs/ROADMAP.md`.
+- Specification is written and uses **Open-Meteo**. `README.md` describes the product; `docs/` is the source of truth for behavior.
+- Docker is set up for development, demo, and the VS Code dev container (ADR-016). Building and running the images is the owner's step; see `docs/DEPLOYMENT.md`.
+- Verify files and scripts before running anything. Update this section when the structure changes.
 
 ## Documents map
 
@@ -17,6 +19,7 @@ Always read this file first. Load the rest on demand:
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | folders, state machine, 48-hour window, module boundaries |
 | [`docs/UX.md`](docs/UX.md) | layout, states, copy, accessibility, responsive rules |
 | [`docs/TESTING.md`](docs/TESTING.md) | Vitest/MSW setup, fixtures, required test cases |
+| [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) | containers, profiles, ports, nginx, TLS, troubleshooting |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | next task and phase-level definition of done |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | rationale behind existing technical choices |
 | [`docs/fixtures/README.md`](docs/fixtures/README.md) | fixture provenance and regeneration |
@@ -24,34 +27,62 @@ Always read this file first. Load the rest on demand:
 
 `docs/README.md` is the full index.
 
-## Intended stack (confirmed with owner)
+## Stack (confirmed with owner)
 
-- React + Vite web app in TypeScript, strict mode.
+- React + Vite web app in TypeScript, `strict` and `noUncheckedIndexedAccess` on.
 - npm is the package manager. Use `package-lock.json`; do not introduce pnpm or yarn lockfiles.
 - CSS Modules + CSS custom properties. No UI kit, no Tailwind, no CSS-in-JS.
+- oxlint for linting, Prettier for formatting. There is no ESLint config; do not add one.
 - No backend, no API key, no auth, no router, no state library, no date library.
 - Metric units only. UI and docs in English.
+- Docker packaging only: nginx serves `dist/`, there is no application server.
 
 Do not add a dependency without a concrete need; record the reason in `docs/DECISIONS.md` when it changes the architecture.
 
-## Scaffolding gotcha
-
-- `npm create vite@latest . -- --template react-ts` will prompt because this directory is not empty (it contains `AGENTS.md`, `README.md`, and `docs/`). Choose **"Ignore files and continue"** so the documentation is preserved.
-- After scaffolding, delete the template's demo content, keep `docs/`, and update this file.
-
 ## Commands
 
-Not available until Phase 1 of the roadmap. Do not assume they exist.
+Verified on the host (Node 24, npm 11):
 
-Once scaffolded:
+- `npm run dev` — Vite dev server on http://localhost:5173
+- `npm run build` — `tsc -b && vite build` into `dist/`
+- `npm run lint` — oxlint
+- `npm run format` — Prettier write (`src/`, config, root Markdown)
+- `npm run format:check` — Prettier check, used in review
+- `npm run preview` — serve the production build locally
+- `npm test`, `npm run test:watch`, `npm run test:coverage` — added in Phase 2, do not assume they exist
 
-- `npm run dev` — start Vite dev server
-- `npm run build` — production build (runs `tsc` too)
-- `npm run lint` — ESLint
-- `npm run format` — Prettier
-- `npm test` — Vitest single run (added in Phase 2)
-- `npm run test:watch` — Vitest watch mode
-- `npm run test:coverage` — coverage report
+Docker (run with `sudo` on this machine; see `DEPLOYMENT.md`):
+
+- `sudo docker compose --profile dev up --build` — hot reload on 5173
+- `sudo docker compose --profile demo up --build -d` — nginx on 8080
+- `sudo docker compose --profile demo ps` — container health
+- `sudo docker compose --profile demo down` — stop and remove
+
+`docs/` and `*.md` are excluded from Prettier: the spec uses wide tables that would be reflowed.
+
+## Docker gotchas
+
+- Ports are published to `127.0.0.1` only. Change the binding deliberately, never by accident.
+- The `dev` service binds the host directory over `/app`; the anonymous volume on `/app/node_modules` is what keeps the installed dependencies alive. Do not remove it.
+- The container runs as `node` (uid 1000) to match the host user, so no `root`-owned files appear in the working tree.
+- The CSP is served by nginx only, never by Vite. Editing it requires rebuilding the `runtime` stage.
+- `add_header` inside a `location` block discards every inherited `add_header`. Caching uses `expires` for that reason; keep security headers in `nginx/security-headers.conf`.
+- The image speaks HTTP on 8080. TLS belongs to a host-side reverse proxy.
+- Do not pass secrets or `.env` files as build arguments; anything `VITE_*` becomes public.
+
+## Layout on disk
+
+```
+index.html            package.json         package-lock.json
+vite.config.ts        tsconfig*.json       .oxlintrc.json
+.prettierrc           .prettierignore      .gitignore
+Dockerfile            .dockerignore        docker-compose.yml
+nginx/default.conf    nginx/security-headers.conf
+.devcontainer/devcontainer.json
+src/main.tsx          src/App.tsx          src/App.module.css
+src/index.css         public/favicon.svg
+docs/                 (specification, not shipped in the image)
+```
 
 ## Working rules
 

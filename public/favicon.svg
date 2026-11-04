@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="WeatherApp">
+  <rect width="32" height="32" rx="8" fill="#2563eb" />
+  <circle cx="21" cy="12" r="5" fill="#fde68a" />
+  <path
+    d="M9.5 24a4.5 4.5 0 0 1-.6-8.96 6 6 0 0 1 11.53-1.2A4.2 4.2 0 0 1 22 24H9.5Z"
+    fill="#ffffff"
+  />
+</svg>

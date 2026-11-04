@@ -178,7 +178,8 @@ Acceptance criteria:
 ## 7. Definition of done for v1
 
 - [ ] All acceptance criteria above pass.
-- [ ] `npm run build` and `npm run lint` pass.
+- [ ] `npm run build`, `npm run lint`, and `npm run format:check` pass.
+- [ ] The `demo` container serves the build on `127.0.0.1:8080`, reports healthy, and loads with no CSP violations.
 - [ ] Tests cover the 48-hour window logic, hourly zipping, WMO mapping, timezone formatting, API error mapping, cache behavior, and the main UI states.
 - [ ] No secrets or API keys in the repository.
 - [ ] Attribution and licence link are visible in the UI.

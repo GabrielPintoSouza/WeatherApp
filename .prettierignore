@@ -1,0 +1,8 @@
+node_modules
+dist
+coverage
+package-lock.json
+
+# Prose specs use wide tables; Prettier would reflow them.
+docs
+*.md

@@ -1,0 +1,36 @@
+name: weatherapp
+
+services:
+  # Hot-reload development. Source comes from the host, dependencies come from
+  # an anonymous volume so the bind mount cannot hide the container's copy.
+  dev:
+    profiles: ['dev']
+    build:
+      context: .
+      target: dev
+    image: weatherapp:dev
+    init: true
+    ports:
+      - '127.0.0.1:5173:5173'
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      NODE_ENV: development
+    command:
+      - sh
+      - -c
+      - '[ -d node_modules/vite ] || npm ci --no-audit --no-fund; exec npm run dev -- --host 0.0.0.0 --port 5173'
+
+  # Production build served by nginx-unprivileged on port 8080.
+  demo:
+    profiles: ['demo']
+    build:
+      context: .
+      target: runtime
+    image: weatherapp:demo
+    ports:
+      - '127.0.0.1:8080:8080'
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true

@@ -16,15 +16,28 @@ Work top to bottom. Do not start a phase until the previous phase's definition o
 
 The provider uses two endpoints, so the spike must exercise both.
 
-- [ ] Scaffold Vite + React + TypeScript in the repository root. Keep `AGENTS.md`, `README.md`, and `docs/` (choose "Ignore files and continue").
-- [ ] Confirm npm is the package manager and only `package-lock.json` exists.
-- [ ] Enable TypeScript `strict` and `noUncheckedIndexedAccess`.
-- [ ] Add `npm run lint` and `npm run format` (ESLint + Prettier) and make them pass.
+- [x] Scaffold Vite + React + TypeScript in the repository root. Keep `AGENTS.md`, `README.md`, and `docs/`.
+- [x] Confirm npm is the package manager and only `package-lock.json` exists.
+- [x] Enable TypeScript `strict` and `noUncheckedIndexedAccess`.
+- [x] Add `npm run lint` (**oxlint**, the template default) and `npm run format` / `format:check` (Prettier) and make them pass.
 - [ ] **API spike:** from a browser console on the dev server, call geocoding for `London` and then forecast for `51.50853,-0.12574`. Confirm both are readable cross-origin and match the shapes in `API.md`. Record the result in `API.md` §11.
 - [ ] If CORS or the response shape differs, stop and update `API.md` before writing API code.
-- [ ] Update `AGENTS.md` status and commands.
+- [x] Update `AGENTS.md` status and commands.
 
 **Done when:** `npm run dev` serves the default app, `npm run build` and `npm run lint` pass, and the spike result is recorded.
+
+## Phase 1.5 — Containerization
+
+- [x] Add a multi-stage `Dockerfile`: `deps` → `build` → `dev` / `runtime`.
+- [x] Add `.dockerignore`, `docker-compose.yml` with the `dev` and `demo` profiles, and `.devcontainer/devcontainer.json`.
+- [x] Serve the build with `nginx-unprivileged` on 8080, with SPA fallback, gzip, cache rules, and `/healthz`.
+- [x] Add security headers and a CSP that allows only `'self'` plus the two Open-Meteo hosts, applied by nginx only.
+- [x] Write `DEPLOYMENT.md` and ADR-016.
+- [ ] Build and run `--profile dev`; check hot reload on `127.0.0.1:5173`.
+- [ ] Build and run `--profile demo`; check `200`, `healthy`, cache headers, gzip, and no CSP violations in the browser console.
+- [ ] Open the project in the dev container and run `npm run dev` there.
+
+**Done when:** both profiles run on this machine, the demo container reports `healthy`, and the checklist in `DEPLOYMENT.md` §11 is complete.
 
 ## Phase 2 — Types, fixtures, and pure logic
 

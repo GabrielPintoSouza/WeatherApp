@@ -1,0 +1,14 @@
+.git
+.gitignore
+node_modules
+dist
+coverage
+docs
+*.md
+.env
+.env.*
+.vscode
+.devcontainer
+docker-compose*.yml
+Dockerfile
+.dockerignore
