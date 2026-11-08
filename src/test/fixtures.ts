@@ -15,3 +15,6 @@ export const geocodeEmpty = load<GeocodeResponse>('geocode-empty.json')
 export const forecastLondon = load<ForecastResponse>('forecast-london-3day.json')
 export const forecastNycDst = load<ForecastResponse>('forecast-nyc-dst.json')
 export const forecastTruncated = load<ForecastResponse>('forecast-truncated.json')
+export const forecastError400 = load<{ error: boolean; reason: string }>(
+  'forecast-error-400.json',
+)

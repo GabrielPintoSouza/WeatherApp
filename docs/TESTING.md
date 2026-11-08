@@ -145,39 +145,39 @@ Handlers live on two origins: `https://geocoding-api.open-meteo.com/v1/search` a
 
 Geocoding:
 
-- [ ] Builds the expected URL: `name`, `count=5`, `language=en`, `format=json`.
-- [ ] Encodes `"São Paulo"` and `"New York"` correctly.
-- [ ] `200` + `geocode-london.json` → 5 `Place` objects sorted as returned.
-- [ ] `200` + `geocode-empty.json` → `[]` (not an error).
-- [ ] `429` → `rate_limited`.
-- [ ] `500` → `server`.
-- [ ] Network rejection → `network`.
-- [ ] `200` + invalid JSON → `invalid_response`.
-- [ ] Abort signal → `aborted` (and no user-facing error).
+- [x] Builds the expected URL: `name`, `count=5`, `language=en`, `format=json`.
+- [x] Encodes `"São Paulo"` and `"New York"` correctly.
+- [x] `200` + `geocode-london.json` → 5 `Place` objects sorted as returned.
+- [x] `200` + `geocode-empty.json` → `[]` (not an error).
+- [x] `429` → `rate_limited`.
+- [x] `500` → `server`.
+- [x] Network rejection → `network`.
+- [x] `200` + invalid JSON → `invalid_response`.
+- [x] Abort signal → `aborted` (and no user-facing error).
 
 Forecast:
 
-- [ ] Builds the expected URL with `current`, `hourly`, `past_days=1`, `forecast_days=2`, `timezone=auto`, `timeformat=unixtime`, and the three unit parameters.
-- [ ] Sends the selected latitude/longitude, not the place name.
-- [ ] `200` + `forecast-london-3day.json` → typed response.
-- [ ] `200` + `forecast-truncated.json` → typed response (short arrays are the mapper's problem).
-- [ ] `400` + `forecast-error-400.json` → `invalid_response`.
-- [ ] `429` → `rate_limited` and no automatic retry.
-- [ ] `500` → `server`.
-- [ ] Network rejection → `network`.
-- [ ] `200` + invalid JSON → `invalid_response`.
-- [ ] `200` + JSON without `hourly.time` and without `current` → `invalid_response`.
-- [ ] Timeout aborts after 10 s (fake timers).
+- [x] Builds the expected URL with `current`, `hourly`, `past_days=1`, `forecast_days=2`, `timezone=auto`, `timeformat=unixtime`, and the three unit parameters.
+- [x] Sends the selected latitude/longitude, not the place name.
+- [x] `200` + `forecast-london-3day.json` → typed response.
+- [x] `200` + `forecast-truncated.json` → typed response (short arrays are the mapper's problem).
+- [x] `400` + `forecast-error-400.json` → `invalid_response`.
+- [x] `429` → `rate_limited` and no automatic retry.
+- [x] `500` → `server`.
+- [x] Network rejection → `network`.
+- [x] `200` + invalid JSON → `invalid_response`.
+- [x] `200` + JSON without `hourly.time` and without `current` → `invalid_response`.
+- [x] Timeout aborts after 10 s (fake timers).
 
 ### 5.3 Cache (`services/cache.ts`)
 
-- [ ] Geocoding entries survive within 24 h and expire after.
-- [ ] Forecast entries survive within 10 min and expire after.
-- [ ] Geocoding and forecast keys never collide.
-- [ ] Forecast key uses `toFixed(4)` coordinates.
-- [ ] Survives `sessionStorage` throwing (quota/private mode).
-- [ ] Does not store errors.
-- [ ] `clear()` empties both memory and storage.
+- [x] Geocoding entries survive within 24 h and expire after.
+- [x] Forecast entries survive within 10 min and expire after.
+- [x] Geocoding and forecast keys never collide.
+- [x] Forecast key uses `toFixed(4)` coordinates.
+- [x] Survives `sessionStorage` throwing (quota/private mode).
+- [x] Does not store errors.
+- [x] `clear()` empties both memory and storage.
 
 ### 5.4 Hook (`useWeather`)
 

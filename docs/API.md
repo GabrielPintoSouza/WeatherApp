@@ -306,6 +306,8 @@ Do not auto-retry any error. A manual retry is allowed.
 
 Use `AbortController` with a 10 s timeout. A new search, a new selection, or a refresh aborts the previous request. Only the latest request may commit state. Ignore `AbortError` silently.
 
+An internal timeout is classified as `network` (the user sees the connection copy from `UX.md` §3.6). An abort initiated by the app is classified as `aborted` and is never shown to the user.
+
 ## 9. Caching
 
 | Request | TTL | Key |

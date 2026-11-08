@@ -1,4 +1,11 @@
-import type { AnyHandler } from 'msw'
+import { http, HttpResponse } from 'msw'
 
-// Default handlers for the two Open-Meteo origins are added in Phase 3.
-export const handlers: AnyHandler[] = []
+import { FORECAST_URL, GEOCODING_URL } from '../config.ts'
+import { forecastLondon, geocodeLondon } from './fixtures.ts'
+
+// Default responses for the two Open-Meteo origins. Tests override individual
+// handlers with `server.use(...)`.
+export const handlers = [
+  http.get(GEOCODING_URL, () => HttpResponse.json(geocodeLondon)),
+  http.get(FORECAST_URL, () => HttpResponse.json(forecastLondon)),
+]

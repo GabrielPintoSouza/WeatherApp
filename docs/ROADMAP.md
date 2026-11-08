@@ -51,10 +51,10 @@ The provider uses two endpoints, so the spike must exercise both.
 
 ## Phase 3 — API client and cache
 
-- [ ] Implement `src/services/weatherApi.ts` with `searchPlaces()` and `fetchForecast()`, shared URL building, timeout, abort, status classification, JSON parsing, and minimum-shape validation.
-- [ ] Implement `src/services/cache.ts` with the two tiers from `ARCHITECTURE.md` §13.
-- [ ] Add typed `WeatherApiError` with the kinds from `ARCHITECTURE.md` §5.
-- [ ] Write MSW tests for every error kind and cache path per `TESTING.md` §5.2–5.3.
+- [x] Implement `src/services/weatherApi.ts` with `searchPlaces()` and `fetchForecast()`, shared URL building, timeout, abort, status classification, JSON parsing, and minimum-shape validation.
+- [x] Implement `src/services/cache.ts` with the two tiers from `ARCHITECTURE.md` §13.
+- [x] Add typed `WeatherApiError` with the kinds from `ARCHITECTURE.md` §5.
+- [x] Write MSW tests for every error kind and cache path per `TESTING.md` §5.2–5.3.
 
 **Done when:** all API and cache tests pass and no component imports `fetch` or `sessionStorage` directly.
 
