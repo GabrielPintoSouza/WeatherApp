@@ -2,7 +2,7 @@
 
 ## 1. Tooling
 
-Added in Phase 2 of `ROADMAP.md`:
+Installed in Phase 2 of `ROADMAP.md`:
 
 | Tool | Purpose |
 | --- | --- |
@@ -14,6 +14,9 @@ Added in Phase 2 of `ROADMAP.md`:
 | MSW | Network mocking at the `fetch` boundary |
 
 No E2E framework in v1. The surface is one page and the API is mocked; add Playwright only if a real-browser concern appears.
+
+Installed: Vitest 5 (on Vite 8), Testing Library 16, MSW 3. MSW 3 names the
+unhandled-request option `onUnhandledFrame` (not `onUnhandledRequest`).
 
 ## 2. Layout
 
@@ -75,7 +78,10 @@ afterEach(() => vi.useRealTimers());
 | `fixtures/forecast-truncated.json` | Derived from the London capture: 10 hourly points with `null` values in three fields |
 | `fixtures/forecast-error-400.json` | Real `{"error":true,"reason":"Latitude must be in range…"}` body |
 
-Fixtures are imported as JSON (`resolveJsonModule`) or loaded with `fs` in service tests. See [`fixtures/README.md`](./fixtures/README.md) before editing.
+Fixtures are read at runtime by `src/test/fixtures.ts` with `node:fs` and
+`process.cwd()`. Do not import them statically: `docs/` is outside the Docker
+build context, so a JSON import would break `tsc -b` in the image build. See
+[`fixtures/README.md`](./fixtures/README.md) before editing them.
 
 The `429` body was not captured. Mock it inline in MSW as `{ error: true, reason: "Rate limit exceeded" }`; classify by status, not by `reason`.
 
@@ -219,7 +225,7 @@ npm run test:watch    # watch mode
 npm run test:coverage # coverage report
 ```
 
-These scripts are added with the test tooling; until then they do not exist.
+These scripts exist since Phase 2.
 
 ## 7. Coverage expectations
 

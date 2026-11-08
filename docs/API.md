@@ -342,8 +342,28 @@ Confirmed live while writing this document:
 - [x] `America/New_York` returns 24 local hours per date across the DST change.
 - [x] Geocoding sends `cache-control: public, max-age=86400`.
 
-Not verified, to confirm during Phase 1:
+### Spike verification (2026-11-07)
 
-- [ ] `429` body and whether `Retry-After` is present.
+Re-checked against the live endpoints with an `Origin` header, which is what a
+browser `fetch` sends. The cross-origin contract in §1 is unchanged.
+
+- [x] Geocoding `London` → `200`, 5 results in the documented order, each with
+      `timezone` and `population`; `cache-control: public, max-age=86400`.
+- [x] Forecast `51.50853,-0.12574` → `200`, 72 hourly points, `timezone=auto`
+      resolves to `Europe/London`, `utc_offset_seconds=0`.
+- [x] `current` carries every field in §5 with `interval=900`;
+      `precipitation_probability` was `0`, not `null`, for London.
+- [x] Response coordinates are grid-snapped (`51.51147,-0.13078308`), so they
+      must not be used as the cache key.
+- [x] CORS `access-control-allow-origin: *` is returned when the request has an
+      `Origin` header. `retry-after` appears in
+      `access-control-expose-headers`.
+- [x] Geocoding with an unknown name → `200` with only `generationtime_ms`.
+- [x] Out-of-range latitude → `400` with the JSON error shape.
+
+Still not verified:
+
+- [ ] `429` body and whether `Retry-After` is present. Do not force the rate
+      limit just to capture it.
 - [ ] `precipitation_probability` null frequency outside Europe/US.
 - [ ] Whether the free tier ever responds without CORS headers under load.

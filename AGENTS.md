@@ -2,8 +2,9 @@
 
 ## Status
 
-- **Scaffolded.** React 19 + Vite 8 + TypeScript 7, npm, oxlint, Prettier.
-- The app is a shell: header, tagline, and the idle empty state from `docs/UX.md` §3.1. Search, API client, and the 48-hour timeline land in Phases 2–6 of `docs/ROADMAP.md`.
+- **Phase 2 complete.** React 19 + Vite 8 + TypeScript 7, npm, oxlint, Prettier, Vitest + Testing Library + MSW.
+- The app is still a shell: header, tagline, and the idle empty state from `docs/UX.md` §3.1. Search, API client, and the 48-hour timeline land in Phases 3–6 of `docs/ROADMAP.md`.
+- Phase 2 added `src/types/weather.ts`, `src/config.ts`, and the pure logic in `src/lib/`, covered by 84 unit tests.
 - Specification is written and uses **Open-Meteo**. `README.md` describes the product; `docs/` is the source of truth for behavior.
 - Docker is set up for development, demo, and the VS Code dev container (ADR-016). Building and running the images is the owner's step; see `docs/DEPLOYMENT.md`.
 - Verify files and scripts before running anything. Update this section when the structure changes.
@@ -49,7 +50,9 @@ Verified on the host (Node 24, npm 11):
 - `npm run format` — Prettier write (`src/`, config, root Markdown)
 - `npm run format:check` — Prettier check, used in review
 - `npm run preview` — serve the production build locally
-- `npm test`, `npm run test:watch`, `npm run test:coverage` — added in Phase 2, do not assume they exist
+- `npm test` — Vitest single run
+- `npm run test:watch` — Vitest watch mode
+- `npm run test:coverage` — Vitest with the V8 coverage provider
 
 Docker (run with `sudo` on this machine; see `DEPLOYMENT.md`):
 
@@ -74,15 +77,23 @@ Docker (run with `sudo` on this machine; see `DEPLOYMENT.md`):
 
 ```
 index.html            package.json         package-lock.json
-vite.config.ts        tsconfig*.json       .oxlintrc.json
-.prettierrc           .prettierignore      .gitignore
+vite.config.ts        vitest.config.ts     tsconfig*.json
+.oxlintrc.json        .prettierrc          .prettierignore      .gitignore
 Dockerfile            .dockerignore        docker-compose.yml
 nginx/default.conf    nginx/security-headers.conf
 .devcontainer/devcontainer.json
 src/main.tsx          src/App.tsx          src/App.module.css
-src/index.css         public/favicon.svg
+src/index.css         src/config.ts        src/types/weather.ts
+src/lib/coordinates.ts  src/lib/wmo.ts     src/lib/window.ts
+src/lib/mapWeather.ts   src/lib/format.ts
+src/lib/*.test.ts       src/test/{fixtures,handlers,server,setup}.ts
+public/favicon.svg
 docs/                 (specification, not shipped in the image)
 ```
+
+Tests read `docs/fixtures/` with `node:fs` at runtime (see `src/test/fixtures.ts`).
+Do not import those JSON files statically: `docs/` is outside the Docker build
+context, so a JSON import would break `tsc -b` in the image build.
 
 ## Working rules
 

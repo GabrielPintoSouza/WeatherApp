@@ -19,7 +19,7 @@
 | Lint | oxlint (Vite template default; ESLint is not used) |
 | Format | Prettier (`src/`, config, root Markdown; `docs/` excluded) |
 | Packaging | Multi-stage Docker; nginx-unprivileged serves `dist/` (see `DEPLOYMENT.md`) |
-| Tests | Vitest + React Testing Library + MSW, added in Phase 2 |
+| Tests | Vitest + React Testing Library + MSW |
 | HTTP | native `fetch` with `AbortController` |
 | Dates | native `Intl.DateTimeFormat` with the location's `timeZone` |
 | Icons | emoji/inline glyphs for v1, text condition always present |

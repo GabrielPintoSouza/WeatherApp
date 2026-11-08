@@ -20,8 +20,8 @@ The provider uses two endpoints, so the spike must exercise both.
 - [x] Confirm npm is the package manager and only `package-lock.json` exists.
 - [x] Enable TypeScript `strict` and `noUncheckedIndexedAccess`.
 - [x] Add `npm run lint` (**oxlint**, the template default) and `npm run format` / `format:check` (Prettier) and make them pass.
-- [ ] **API spike:** from a browser console on the dev server, call geocoding for `London` and then forecast for `51.50853,-0.12574`. Confirm both are readable cross-origin and match the shapes in `API.md`. Record the result in `API.md` §11.
-- [ ] If CORS or the response shape differs, stop and update `API.md` before writing API code.
+- [x] **API spike:** from a browser console on the dev server, call geocoding for `London` and then forecast for `51.50853,-0.12574`. Confirm both are readable cross-origin and match the shapes in `API.md`. Record the result in `API.md` §11.
+- [x] If CORS or the response shape differs, stop and update `API.md` before writing API code.
 - [x] Update `AGENTS.md` status and commands.
 
 **Done when:** `npm run dev` serves the default app, `npm run build` and `npm run lint` pass, and the spike result is recorded.
@@ -33,19 +33,19 @@ The provider uses two endpoints, so the spike must exercise both.
 - [x] Serve the build with `nginx-unprivileged` on 8080, with SPA fallback, gzip, cache rules, and `/healthz`.
 - [x] Add security headers and a CSP that allows only `'self'` plus the two Open-Meteo hosts, applied by nginx only.
 - [x] Write `DEPLOYMENT.md` and ADR-016.
-- [ ] Build and run `--profile dev`; check hot reload on `127.0.0.1:5173`.
-- [ ] Build and run `--profile demo`; check `200`, `healthy`, cache headers, gzip, and no CSP violations in the browser console.
+- [x] Build and run `--profile dev`; check hot reload on `127.0.0.1:5173`.
+- [x] Build and run `--profile demo`; check `200`, `healthy`, cache headers, gzip, and no CSP violations in the browser console.
 - [ ] Open the project in the dev container and run `npm run dev` there.
 
 **Done when:** both profiles run on this machine, the demo container reports `healthy`, and the checklist in `DEPLOYMENT.md` §11 is complete.
 
 ## Phase 2 — Types, fixtures, and pure logic
 
-- [ ] Add `src/types/weather.ts` exactly as specified in `API.md` §7 and `ARCHITECTURE.md` §5.
-- [ ] Add `src/lib/coordinates.ts`, `src/lib/wmo.ts`, `src/lib/mapWeather.ts`, `src/lib/window.ts`, `src/lib/format.ts`.
-- [ ] Add `src/config.ts`.
-- [ ] Add Vitest + Testing Library + MSW and the `test`, `test:watch`, `test:coverage` scripts.
-- [ ] Write unit tests for `coordinates`, `wmo`, `window`, `mapWeather`, and `format` per `TESTING.md` §5.1.
+- [x] Add `src/types/weather.ts` exactly as specified in `API.md` §7 and `ARCHITECTURE.md` §5.
+- [x] Add `src/lib/coordinates.ts`, `src/lib/wmo.ts`, `src/lib/mapWeather.ts`, `src/lib/window.ts`, `src/lib/format.ts`.
+- [x] Add `src/config.ts`.
+- [x] Add Vitest + Testing Library + MSW and the `test`, `test:watch`, `test:coverage` scripts.
+- [x] Write unit tests for `coordinates`, `wmo`, `window`, `mapWeather`, and `format` per `TESTING.md` §5.1.
 
 **Done when:** pure logic is implemented and its tests pass with no React involved, including the full WMO table and the null-heavy truncated fixture.
 
