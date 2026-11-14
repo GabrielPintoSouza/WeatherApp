@@ -60,10 +60,10 @@ The provider uses two endpoints, so the spike must exercise both.
 
 ## Phase 4 — State orchestration
 
-- [ ] Implement `useWeather` with the state machine in `ARCHITECTURE.md` §6, including `choosing`.
-- [ ] Implement request cancellation, cache bypass on refresh, coordinate input, and the "no auto-pick" rule.
-- [ ] Keep the last successful view on failure.
-- [ ] Write hook tests per `TESTING.md` §5.4.
+- [x] Implement `useWeather` with the state machine in `ARCHITECTURE.md` §6, including `choosing`.
+- [x] Implement request cancellation, cache bypass on refresh, coordinate input, and the "no auto-pick" rule.
+- [x] Keep the last successful view on failure.
+- [x] Write hook tests per `TESTING.md` §5.4.
 
 **Done when:** the hook covers idle, searching, choosing, loading, success, error, refresh, and superseded-request cases with tests.
 

@@ -113,6 +113,9 @@ export type WeatherErrorKind =
   | 'network'
   | 'server'
   | 'invalid_response'
+  // Client-side only: the pasted `lat,lon` pair failed range validation. It never
+  // reaches the API and is not retryable (docs/UX.md §3.6).
+  | 'invalid_coordinates'
   | 'aborted'
 
 export interface WeatherError {

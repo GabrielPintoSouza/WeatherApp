@@ -181,19 +181,20 @@ Forecast:
 
 ### 5.4 Hook (`useWeather`)
 
-- [ ] `idle` makes no request.
-- [ ] Search transitions `idle → searching → choosing` with the fixture results.
-- [ ] Selecting a place transitions `choosing → loading → success` and exposes the place label.
-- [ ] Geocoding with no results transitions to `error` with `location_not_found`.
-- [ ] An empty geocoding result is not written to the cache.
-- [ ] A `lat,lon` search skips geocoding (assert the geocoding handler received no request).
-- [ ] Invalid coordinates produce a validation error without any request.
-- [ ] Cache hit on a repeated forecast skips `fetch`.
-- [ ] Refresh bypasses the forecast cache, issues one forecast request, and does not geocode again.
-- [ ] A second search aborts the first request; only the latest result is committed.
-- [ ] Failure after a success keeps the previous view and exposes the error.
-- [ ] `429` exposes `rate_limited` and does not retry automatically.
-- [ ] Unmount aborts the in-flight request.
+- [x] `idle` makes no request.
+- [x] Search transitions `idle → searching → choosing` with the fixture results.
+- [x] Selecting a place transitions `choosing → loading → success` and exposes the place label.
+- [x] Geocoding with no results transitions to `error` with `location_not_found`.
+- [x] An empty geocoding result is not written to the cache.
+- [x] A single geocoding result still moves to `choosing` and makes no forecast request.
+- [x] A `lat,lon` search skips geocoding (assert the geocoding handler received no request).
+- [x] Invalid coordinates produce a validation error without any request.
+- [x] Cache hit on a repeated forecast skips `fetch`.
+- [x] Refresh bypasses the forecast cache, issues one forecast request, and does not geocode again.
+- [x] A second search aborts the first request; only the latest result is committed.
+- [x] Failure after a success keeps the previous view and exposes the error.
+- [x] `429` exposes `rate_limited` and does not retry automatically.
+- [x] Unmount aborts the in-flight request.
 
 ### 5.5 Components
 

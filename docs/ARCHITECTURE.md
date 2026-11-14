@@ -147,6 +147,7 @@ export type WeatherErrorKind =
   | "network"
   | "server"
   | "invalid_response"
+  | "invalid_coordinates"   // client-only: pasted lat,lon failed range validation
   | "aborted";
 
 export interface WeatherError {
@@ -161,8 +162,8 @@ export interface WeatherError {
 type WeatherState =
   | { status: "idle" }
   | { status: "searching"; query: string; previous?: WeatherView }
-  | { status: "choosing"; query: string; places: Place[] }
-  | { status: "loading"; place: Place; previous?: WeatherView }
+  | { status: "choosing"; query: string; places: Place[]; previous?: WeatherView }
+  | { status: "loading"; place: Place; previous?: WeatherView; refreshing?: true }
   | { status: "success"; view: WeatherView }
   | {
       status: "error";
@@ -181,14 +182,27 @@ Transitions:
 - `error` → `searching` (retry a search) or `loading` (retry a forecast); the previous view stays visible if present.
 - A failed refresh lands in `error` with `previous` set, so the last good data remains on screen.
 
+Notes:
+
+- `choosing` carries `previous` so a new search does not drop the card that is
+  already on screen (`UX.md` §3.3).
+- `loading.refreshing` is set only by the refresh action; the UI uses it to
+  announce "Refreshing weather…" while keeping the current data visible.
+- Invalid pasted coordinates go straight to `error(invalid_coordinates)`; there
+  is no request, no `searching` state, and no retry action.
+
 Use `useReducer` inside `useWeather`: there are now six states and enough transitions to justify it. Do not add a state library.
 
 ## 7. Request orchestration
 
 ```ts
 async function runSearch(query: string, signal: AbortSignal) {
-  const coords = parseCoordinates(query);
-  if (coords) return { kind: "place", place: placeFromCoordinates(coords) } as const;
+  if (looksLikeCoordinates(query)) {
+    const coords = parseCoordinates(query);
+    return coords
+      ? ({ kind: "place", place: placeFromCoordinates(coords) } as const)
+      : ({ kind: "invalid_coordinates" } as const);
+  }
 
   const key = normalizeName(query);
   const cached = cache.getGeocode(key);
@@ -215,11 +229,15 @@ async function loadForecast(place: Place, opts: { force?: boolean; signal: Abort
 
 Rules:
 
+- Normalize the query with `trim` plus collapsed internal whitespace; inputs
+  shorter than 2 characters do nothing and make no request.
 - Abort the previous request when a new search, a new selection, or a refresh starts.
 - Ignore `AbortError`; never show it to the user.
 - Ignore late responses from superseded requests (compare request id or rely on abort).
 - Cache the mapped view, not the raw response.
 - Refresh calls `loadForecast(view.place, { force: true })`; it never re-runs geocoding.
+- Retry a failed forecast with `force: true`; retry a failed search by re-running
+  the same normalized query. `invalid_coordinates` is not retryable.
 
 ## 8. Zipping the hourly arrays
 

@@ -108,7 +108,7 @@ When `coverage === "partial"`, keep the card and render the hours that exist, fo
 | `network` | Couldn't reach Open-Meteo. Check your connection. | Retry button |
 | `server` | Open-Meteo returned an error. Try again. | Retry button |
 | `invalid_response` | We received unexpected weather data. Try again. | Retry button |
-| Invalid coordinates (client) | Enter coordinates as latitude,longitude, for example -25.43,-49.27. | None; focus stays in the input |
+| Invalid coordinates (client) — `invalid_coordinates` | Enter coordinates as latitude,longitude, for example -25.43,-49.27. | None; focus stays in the input |
 
 Error layout:
 
@@ -144,7 +144,7 @@ Centralize user-facing strings in `src/copy.ts` only if reuse grows; inline cons
 - Visible `<label for="location">` reading **"Location"**; placeholder `City name or lat,lon`.
 - Submit disabled when the trimmed input is shorter than 2 characters or a request is in flight.
 - On submit, trim and collapse internal whitespace; keep accents.
-- Coordinate input is detected with `^-?\d+(\.\d+)?\s*,\s*-?\d+(\.\d+)?$`; latitude must be `-90..90` and longitude `-180..180`.
+- Coordinate input is detected with `^[+-]?(?:\d+(?:\.\d*)?|\.\d+)\s*,\s*[+-]?(?:\d+(?:\.\d*)?|\.\d+)$`; latitude must be `-90..90` and longitude `-180..180`. A numeric pair that fails the range check shows the `invalid_coordinates` message instead of becoming a place-name search.
 - No postal-code search. No datalist or autocomplete in v1.
 - After a successful load, move focus to the results heading so screen-reader users hear the place. Add `tabIndex={-1}` to it.
 - After geocoding returns matches, move focus to the selection heading instead.

@@ -6,7 +6,18 @@ export interface Coordinates {
 }
 
 // Decimal degrees only: rejects empty segments, hex, and Infinity/NaN spellings.
-const DECIMAL = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/
+const DECIMAL_TEXT = '[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)'
+const DECIMAL = new RegExp(`^${DECIMAL_TEXT}$`)
+const COORDINATE_SHAPE = new RegExp(`^${DECIMAL_TEXT}\\s*,\\s*${DECIMAL_TEXT}$`)
+
+/**
+ * True when the input is shaped like `latitude,longitude`, including pairs that
+ * are out of range. The UI uses this to reject coordinates instead of treating
+ * them as a place name.
+ */
+export function looksLikeCoordinates(input: string): boolean {
+  return COORDINATE_SHAPE.test(input.trim())
+}
 
 /** Parses user input in the `latitude,longitude` form, or returns null. */
 export function parseCoordinates(input: string): Coordinates | null {

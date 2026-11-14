@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 
-import { parseCoordinates, placeFromCoordinates } from './coordinates.ts'
+import {
+  looksLikeCoordinates,
+  parseCoordinates,
+  placeFromCoordinates,
+} from './coordinates.ts'
 
 describe('parseCoordinates', () => {
   it('parses a latitude,longitude pair', () => {
@@ -39,6 +43,21 @@ describe('parseCoordinates', () => {
     expect(parseCoordinates('90,180')).toEqual({ latitude: 90, longitude: 180 })
     expect(parseCoordinates('-90,-180')).toEqual({ latitude: -90, longitude: -180 })
   })
+})
+
+describe('looksLikeCoordinates', () => {
+  it('recognizes valid and out-of-range pairs', () => {
+    expect(looksLikeCoordinates('-25.43,-49.27')).toBe(true)
+    expect(looksLikeCoordinates(' 91 , 0 ')).toBe(true)
+    expect(looksLikeCoordinates('+1.5,-.5')).toBe(true)
+  })
+
+  it.each(['London', '1,2,3', '', 'abc,1', 'NaN,0', 'Infinity,0'])(
+    'does not treat %s as coordinates',
+    (input) => {
+      expect(looksLikeCoordinates(input)).toBe(false)
+    },
+  )
 })
 
 describe('placeFromCoordinates', () => {
