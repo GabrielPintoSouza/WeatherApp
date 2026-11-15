@@ -32,8 +32,10 @@ const view: WeatherView = {
   current: {
     epochMs: NOW,
     tempC: 10.8,
+    feelsLikeC: 7.5,
     windKmh: 16,
     rainChance: 0,
+    humidity: 74,
     condition: 'Partly cloudy',
     icon: 'partly-cloudy',
     isDay: false,

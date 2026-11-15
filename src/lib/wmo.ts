@@ -55,3 +55,22 @@ export function iconForWeather(
   if (typeof code !== 'number') return 'cloudy'
   return CONDITIONS[code]?.icon ?? 'cloudy'
 }
+
+// docs/UX.md §10. The glyph is decorative; the condition text is authoritative.
+const GLYPHS: Readonly<Record<WeatherIcon, { day: string; night: string }>> = {
+  clear: { day: '☀️', night: '🌙' },
+  'partly-cloudy': { day: '⛅', night: '☁️' },
+  cloudy: { day: '☁️', night: '☁️' },
+  fog: { day: '🌫️', night: '🌫️' },
+  drizzle: { day: '🌦️', night: '🌦️' },
+  rain: { day: '🌧️', night: '🌧️' },
+  showers: { day: '🌧️', night: '🌧️' },
+  snow: { day: '🌨️', night: '🌨️' },
+  thunder: { day: '⛈️', night: '⛈️' },
+}
+
+/** Decorative glyph for an icon family; unknown day/night falls back to the day glyph. */
+export function iconGlyph(icon: WeatherIcon, isDay: boolean | null): string {
+  const glyph = GLYPHS[icon]
+  return isDay === false ? glyph.night : glyph.day
+}

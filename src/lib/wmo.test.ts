@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import type { WeatherIcon } from '../types/weather.ts'
-import { UNKNOWN_CONDITION, describeWeather, iconForWeather } from './wmo.ts'
+import { UNKNOWN_CONDITION, describeWeather, iconForWeather, iconGlyph } from './wmo.ts'
 
 const EXPECTED: Array<[number, WeatherIcon]> = [
   [0, 'clear'],
@@ -56,6 +56,37 @@ describe('describeWeather', () => {
     for (const code of [Number.NaN, Number.POSITIVE_INFINITY, -999, 999]) {
       expect(() => describeWeather(code)).not.toThrow()
       expect(() => iconForWeather(code)).not.toThrow()
+    }
+  })
+})
+
+describe('iconGlyph', () => {
+  it('uses the day glyph during the day and the night glyph at night', () => {
+    expect(iconGlyph('clear', true)).toBe('☀️')
+    expect(iconGlyph('clear', false)).toBe('🌙')
+    expect(iconGlyph('partly-cloudy', true)).toBe('⛅')
+    expect(iconGlyph('partly-cloudy', false)).toBe('☁️')
+  })
+
+  it('falls back to the day glyph when the API omits is_day', () => {
+    expect(iconGlyph('clear', null)).toBe('☀️')
+  })
+
+  it('gives every icon family a non-empty glyph', () => {
+    const icons: WeatherIcon[] = [
+      'clear',
+      'partly-cloudy',
+      'cloudy',
+      'fog',
+      'drizzle',
+      'rain',
+      'showers',
+      'snow',
+      'thunder',
+    ]
+    for (const icon of icons) {
+      expect(iconGlyph(icon, true)).not.toBe('')
+      expect(iconGlyph(icon, false)).not.toBe('')
     }
   })
 })

@@ -46,15 +46,13 @@ src/
     cache.ts                # memory + sessionStorage, two TTLs
   lib/
     coordinates.ts          # parse "lat,lon" input, range validation
-    wmo.ts                  # weather_code -> label + icon
+    wmo.ts                  # weather_code -> label, icon family, decorative glyph
     mapWeather.ts           # forecast response -> domain view
     window.ts               # zip hourly arrays, sort, slice 48h
     format.ts               # temperature, wind, percent, hour, place label
   types/
     weather.ts              # API types and domain types
-  styles/
-    globals.css
-    tokens.css
+  index.css                 # tokens, reset, .visually-hidden utility
 ```
 
 Rules:
@@ -124,8 +122,10 @@ export interface Place {
 export interface WeatherPoint {
   epochMs: number;        // absolute UTC instant, from Unix seconds * 1000
   tempC: number | null;
+  feelsLikeC: number | null;  // from `current.apparent_temperature`; null on hourly points
   windKmh: number | null;
   rainChance: number | null;  // null means unknown, not 0
+  humidity: number | null;    // relative humidity, percent
   condition: string | null;   // label derived from the WMO code
   icon: WeatherIcon;
   isDay: boolean | null;
@@ -258,8 +258,10 @@ function zipHourly(hourly: ForecastHourly | undefined): WeatherPoint[] {
     return [{
       epochMs: seconds * 1000,
       tempC: at(hourly?.temperature_2m, i),
+      feelsLikeC: null, // the hourly request does not include `apparent_temperature`
       windKmh: at(hourly?.wind_speed_10m, i),
       rainChance: at(hourly?.precipitation_probability, i),
+      humidity: at(hourly?.relative_humidity_2m, i),
       condition: describeWeather(code),
       icon: iconForWeather(code, isDay),
       isDay: isDay === null ? null : isDay === 1,
@@ -310,6 +312,7 @@ function buildWindow(points: WeatherPoint[], nowMs: number): WeatherPoint[] {
 - Temperatures: `Intl.NumberFormat("en-GB", { maximumFractionDigits: 0 })` + `" °C"`.
 - Wind: one decimal when needed + `" km/h"`.
 - Rain chance: integer + `"%"`; clamp `0..100`; `null` renders `—`.
+- Feels-like: same formatter as temperature; humidity: integer + `"%"`; both render `—` when null.
 - Place label: `name, admin1, country`, skipping empty parts and consecutive duplicates (so New York stays `New York, United States`, not `New York, New York, United States`).
 - Never use `new Date().toLocaleString()` without an explicit timezone.
 - If `timezone` is missing, fall back to the browser zone and mark `coverage: "partial"`.
@@ -362,22 +365,24 @@ cache.clear(): void
 ```
 <header> title, tagline </header>
 <SearchBar />
-<main>
-  <div role="status" aria-live="polite" className="visually-hidden" />
+<main aria-busy={first load}>
+  <div role="status" aria-live="polite">   // the only live region
+    announcement (visually hidden)
+    error banner + Retry
+  </div>
   idle      -> EmptyState
-  searching -> SearchBar busy; previous view dimmed if present
   choosing  -> SearchResults (up to 5 buttons)
   loading   -> skeleton when there is no previous view; dimmed previous otherwise
-  success   -> CurrentWeather + HourlyTimeline + partial Notice? + Attribution
-  error     -> StatusMessage (+ previous view kept visible)
+  success   -> CurrentWeather + Attribution
+  error     -> banner above the previous view when one exists
 </main>
 ```
 
-- `SearchResults` receives `places` and `onSelect`; it renders a labeled list of buttons, each with `"{name}, {admin1}, {country}"`.
-- `CurrentWeather` receives a `WeatherPoint`, the timezone, and the place label.
-- `HourlyTimeline` receives the sorted hours and the current hour start; it computes the "Now" index.
-- `Attribution` is rendered whenever any weather data is visible.
-- Keep the footer or the area directly under the timeline for attribution; do not hide it on mobile.
+- `searching` and `loading` with a previous view keep it on screen, dimmed, and keep `Attribution` visible.
+- `SearchResults` receives `places` and `onSelect`; it renders a labeled list of buttons with `{name}, {admin1}, {country}` and focuses its heading on arrival.
+- `CurrentWeather` receives the `WeatherView` and a ref to its place heading; `App` moves focus there after a successful load, except when the load is a refresh (the refresh button keeps focus).
+- `Attribution` is rendered whenever any weather data is visible, inside or directly under the data block.
+- Keep the footer or the area directly under the data for attribution; do not hide it on mobile.
 
 ## 15. Styling
 
@@ -406,8 +411,10 @@ No environment variables and no secrets.
 
 ## 17. Accessibility architecture
 
-- A single polite live region announces result/error status; it must not contain the full 48-item timeline.
+- A single polite live region announces search, selection, loading, and error status; it must not contain the full 48-item timeline.
+- The error banner and its Retry button sit inside that same region; errors are never announced through `role="alert"`.
 - `SearchResults` is a `<ul>` of `<button>`s with an `<h2>` heading that receives focus on arrival.
+- The place heading in `CurrentWeather` receives focus after a successful load.
 - Timeline is a `<ul>` with `aria-label="Hourly weather, 48 hours"`; each item is an `<li>`.
 - The scroll container is focusable (`tabIndex={0}`) with a visible focus ring and keyboard scrolling.
 - Icons are `aria-hidden="true"`; the condition text is always rendered.

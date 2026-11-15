@@ -90,8 +90,10 @@ export interface Place {
 export interface WeatherPoint {
   epochMs: number
   tempC: number | null
+  feelsLikeC: number | null
   windKmh: number | null
   rainChance: number | null
+  humidity: number | null
   condition: string | null
   icon: WeatherIcon
   isDay: boolean | null

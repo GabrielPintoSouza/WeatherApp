@@ -2,6 +2,14 @@
 
 Short ADR log. Newest entries go at the top. A decision that changes behavior must also update the affected spec document.
 
+## ADR-017 — Feels-like and humidity in the domain model
+
+- **Date:** 2026-11-15
+- **Status:** Accepted
+- **Context:** `UX.md` §3.4 requires the current card to show feels-like temperature and humidity when the API provides them. The forecast request already asks for `apparent_temperature` and `relative_humidity_2m`, but `WeatherPoint` did not carry them, so `mapWeather` discarded the values. A second `currentDetails` shape on `WeatherView` would have duplicated the measurement model for no gain.
+- **Decision:** Add `feelsLikeC: number | null` and `humidity: number | null` to `WeatherPoint`. `mapWeather` fills both from `response.current`. `zipHourly` fills `humidity` from `hourly.relative_humidity_2m` and leaves `feelsLikeC` null, because the hourly request does not ask for `apparent_temperature`; an estimated current therefore shows `—` for feels-like.
+- **Consequences:** Every hourly point carries two extra nullable fields. Asking for hourly feels-like later is a one-line change in `weatherApi.ts` plus the zip. Missing values render `—`, consistent with the rest of the model, instead of breaking the layout.
+
 ## ADR-016 — Docker for development, demo, and dev container
 
 - **Date:** 2026-11-03

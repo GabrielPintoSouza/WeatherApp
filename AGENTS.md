@@ -2,11 +2,12 @@
 
 ## Status
 
-- **Phase 4 complete.** React 19 + Vite 8 + TypeScript 7, npm, oxlint, Prettier, Vitest + Testing Library + MSW.
-- The app is still a shell: header, tagline, and the idle empty state from `docs/UX.md` §3.1. Search and the 48-hour timeline land in Phases 5–6 of `docs/ROADMAP.md`.
+- **Phase 5 complete.** React 19 + Vite 8 + TypeScript 7, npm, oxlint, Prettier, Vitest + Testing Library + MSW.
+- Search, selection, current conditions, and attribution are implemented. The 48-hour timeline lands in Phase 6 of `docs/ROADMAP.md`.
 - Phase 2 added `src/types/weather.ts`, `src/config.ts`, and the pure logic in `src/lib/`.
 - Phase 3 added `src/services/weatherApi.ts` and `src/services/cache.ts`, covered by MSW tests.
-- Phase 4 added `src/hooks/useWeather.ts` with the state machine, cancellation, refresh/retry, and coordinate validation; 142 unit tests total.
+- Phase 4 added `src/hooks/useWeather.ts` with the state machine, cancellation, refresh/retry, and coordinate validation.
+- Phase 5 added `src/components/` and the `App` state layouts, with focus management and a single live region; 172 unit tests total.
 - Specification is written and uses **Open-Meteo**. `README.md` describes the product; `docs/` is the source of truth for behavior.
 - Docker is set up for development, demo, and the VS Code dev container (ADR-016). Building and running the images is the owner's step; see `docs/DEPLOYMENT.md`.
 - Verify files and scripts before running anything. Update this section when the structure changes.
@@ -90,6 +91,12 @@ src/lib/coordinates.ts  src/lib/wmo.ts     src/lib/window.ts
 src/lib/mapWeather.ts   src/lib/format.ts
 src/services/weatherApi.ts  src/services/cache.ts
 src/hooks/useWeather.ts  src/hooks/useWeather.test.tsx
+src/components/SearchBar.tsx         src/components/SearchBar.module.css
+src/components/SearchResults.tsx     src/components/SearchResults.module.css
+src/components/CurrentWeather.tsx    src/components/CurrentWeather.module.css
+src/components/StatusMessage.tsx     src/components/StatusMessage.module.css
+src/components/Attribution.tsx       src/components/Attribution.module.css
+src/components/*.test.tsx            src/App.test.tsx
 src/lib/*.test.ts       src/services/*.test.ts
 src/test/{fixtures,handlers,server,setup}.ts
 public/favicon.svg

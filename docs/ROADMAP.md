@@ -69,10 +69,10 @@ The provider uses two endpoints, so the spike must exercise both.
 
 ## Phase 5 — Search, selection, and current weather
 
-- [ ] Build `App`, `SearchBar`, `SearchResults`, `CurrentWeather`, `StatusMessage`, and `Attribution`.
-- [ ] Implement idle, searching, choosing, loading, success, and error layouts from `UX.md` §3.
-- [ ] Implement focus management for the selection heading and the results heading, plus the live region.
-- [ ] Add `SearchResults`, `CurrentWeather`, `SearchBar`, `Attribution`, and the `App` state tests.
+- [x] Build `App`, `SearchBar`, `SearchResults`, `CurrentWeather`, `StatusMessage`, and `Attribution`.
+- [x] Implement idle, searching, choosing, loading, success, and error layouts from `UX.md` §3.
+- [x] Implement focus management for the selection heading and the results heading, plus the live region.
+- [x] Add `SearchResults`, `CurrentWeather`, `SearchBar`, `Attribution`, and the `App` state tests.
 
 **Done when:** a user can search a city, choose the right one, and see current conditions with visible attribution, with tests passing.
 

@@ -22,8 +22,12 @@ export function zipHourly(hourly: ForecastHourly | undefined): WeatherPoint[] {
       {
         epochMs: seconds * 1000,
         tempC: at(hourly?.temperature_2m, index),
+        // The hourly request does not ask for `apparent_temperature`; the
+        // estimated-current fallback therefore shows `—` for feels-like.
+        feelsLikeC: null,
         windKmh: at(hourly?.wind_speed_10m, index),
         rainChance: at(hourly?.precipitation_probability, index),
+        humidity: at(hourly?.relative_humidity_2m, index),
         condition: describeWeather(code),
         icon: iconForWeather(code, dayFlag),
         isDay: dayFlag,

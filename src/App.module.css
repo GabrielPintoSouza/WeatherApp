@@ -56,3 +56,79 @@
   border-radius: var(--space-1);
   background-color: var(--color-bg);
 }
+
+.liveRegion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* Keep the single live region out of the layout until it has something to say. */
+.liveRegion:empty {
+  display: none;
+}
+
+/* Previous data stays readable while a new search or selection is running. */
+.dimmed {
+  opacity: 0.7;
+  transition: opacity 150ms ease;
+}
+
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.skeletonBody {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-5);
+}
+
+.skeletonHeading,
+.skeletonTemperature,
+.skeletonLine {
+  background-color: var(--color-border);
+  border-radius: var(--space-1);
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+.skeletonHeading {
+  width: 40%;
+  height: 1.125rem;
+}
+
+.skeletonTemperature {
+  width: 7rem;
+  height: 3rem;
+}
+
+.skeletonLines {
+  display: flex;
+  flex: 1 1 16rem;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.skeletonLine {
+  height: 0.875rem;
+}
+
+.skeletonLine:nth-child(2) {
+  width: 75%;
+}
+
+.skeletonLine:nth-child(3) {
+  width: 50%;
+}
+
+@keyframes skeleton-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}

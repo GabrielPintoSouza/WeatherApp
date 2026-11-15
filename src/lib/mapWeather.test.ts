@@ -33,6 +33,8 @@ describe('mapWeather', () => {
     expect(view.fetchedAt).toBe(NOW)
     expect(view.place).toEqual(place)
     expect(view.current.tempC).toBe(10.8)
+    expect(view.current.feelsLikeC).toBe(7.5)
+    expect(view.current.humidity).toBe(74)
     expect(view.current.rainChance).toBe(0)
   })
 
@@ -65,6 +67,8 @@ describe('mapWeather', () => {
     expect(view.current.isDay).toBeNull()
     expect(view.current.windKmh).toBeNull()
     expect(view.current.rainChance).toBeNull()
+    expect(view.current.feelsLikeC).toBeNull()
+    expect(view.current.humidity).toBeNull()
     expect(view.current.condition).toBe('Unknown conditions')
     expect(view.current.icon).toBe('cloudy')
   })

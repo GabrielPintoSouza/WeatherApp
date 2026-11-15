@@ -25,8 +25,10 @@ function measuredCurrent(response: ForecastResponse): WeatherPoint | null {
   return {
     epochMs: current.time * 1000,
     tempC: current.temperature_2m,
+    feelsLikeC: current.apparent_temperature ?? null,
     windKmh: current.wind_speed_10m ?? null,
     rainChance: current.precipitation_probability ?? null,
+    humidity: current.relative_humidity_2m ?? null,
     condition: describeWeather(current.weather_code),
     icon: iconForWeather(current.weather_code, isDay),
     isDay,

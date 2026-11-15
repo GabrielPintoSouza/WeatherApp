@@ -102,6 +102,7 @@ The `429` body was not captured. Mock it inline in MSW as `{ error: true, reason
 - [ ] Maps every documented code (0–3, 45, 48, 51–57, 61–67, 71–77, 80–86, 95–99) to a non-empty label and a known icon.
 - [ ] Maps `null`, `undefined`, `-1`, and `100` to "Unknown conditions" and the `cloudy` icon.
 - [ ] Returns `clear` at night for code 0 with `isDay = false`, and `partly-cloudy` for code 2 at night.
+- [ ] Maps each icon family to a day and night glyph and falls back to the day glyph when `is_day` is null.
 - [ ] Never throws for out-of-range input.
 
 `window.ts`
@@ -198,21 +199,21 @@ Forecast:
 
 ### 5.5 Components
 
-- [ ] `SearchBar`: blank or 1-character submit does nothing; Enter submits; disabled while loading; label is associated.
-- [ ] `SearchResults`: renders one button per place with `name, admin1, country`; focus lands on the heading; `onSelect` receives the right place.
-- [ ] `CurrentWeather`: renders temperature, wind, rain chance, condition text, updated time in the location zone, and the estimated badge.
-- [ ] `CurrentWeather`: `null` values render `—`.
+- [x] `SearchBar`: blank or 1-character submit does nothing; Enter submits; disabled while loading; label is associated.
+- [x] `SearchResults`: renders one button per place with `name, admin1, country`; focus lands on the heading; `onSelect` receives the right place.
+- [x] `CurrentWeather`: renders temperature, wind, rain chance, condition text, updated time in the location zone, and the estimated badge.
+- [x] `CurrentWeather`: `null` values render `—`.
 - [ ] `HourlyTimeline`: renders 48 items, marks "Now", mutes past items, exposes one accessible name per item.
 - [ ] `HourlyTimeline`: renders a partial notice when coverage is partial.
-- [ ] `Attribution`: visible Open-Meteo link, licence link, and `rel="noreferrer"`.
-- [ ] `App`: idle empty state, choosing, success, and each error kind.
+- [x] `Attribution`: visible Open-Meteo link, licence link, and `rel="noreferrer"`.
+- [x] `App`: idle empty state, choosing, success, and each error kind.
 
 ### 5.6 Accessibility assertions
 
-- [ ] Every input has an accessible name.
-- [ ] Selection heading receives focus when the list appears.
-- [ ] Results heading receives focus after a successful load.
-- [ ] Status/error text is inside a live region.
+- [x] Every input has an accessible name.
+- [x] Selection heading receives focus when the list appears.
+- [x] Results heading receives focus after a successful load.
+- [x] Status/error text is inside a live region.
 - [ ] Timeline is a labeled list and the scroll container is focusable.
 - [ ] Refresh button exposes `aria-busy` during a request.
 
