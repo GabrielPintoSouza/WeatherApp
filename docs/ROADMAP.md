@@ -78,12 +78,12 @@ The provider uses two endpoints, so the spike must exercise both.
 
 ## Phase 6 — 48-hour timeline
 
-- [ ] Build `HourlyTimeline` and `HourlyItem`.
-- [ ] Render 48 items from the hook's window, mark "Now", mute past hours.
-- [ ] Auto-scroll to "Now" (respect `prefers-reduced-motion`).
-- [ ] Add timezone labels, midnight-crossing labels, and accessible names.
-- [ ] Show the partial-coverage notice.
-- [ ] Add timeline tests.
+- [x] Build `HourlyTimeline` and `HourlyItem`.
+- [x] Render 48 items from the hook's window, mark "Now", mute past hours.
+- [x] Auto-scroll to "Now" (respect `prefers-reduced-motion`).
+- [x] Add timezone labels, midnight-crossing labels, and accessible names.
+- [x] Show the partial-coverage notice.
+- [x] Add timeline tests.
 
 **Done when:** the timeline meets US-3 acceptance criteria and its tests pass.
 

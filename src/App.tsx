@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 
 import { Attribution } from './components/Attribution.tsx'
 import { CurrentWeather } from './components/CurrentWeather.tsx'
+import { HourlyTimeline } from './components/HourlyTimeline.tsx'
 import { SearchBar } from './components/SearchBar.tsx'
 import { SearchResults } from './components/SearchResults.tsx'
 import { StatusMessage } from './components/StatusMessage.tsx'
@@ -61,7 +62,7 @@ function EmptyState() {
   )
 }
 
-/** First-load placeholder shaped like the current card (docs/UX.md §3.3). */
+/** First-load placeholder shaped like the card and timeline (docs/UX.md §3.3). */
 function LoadingSkeleton() {
   return (
     <div className={styles.skeleton} aria-hidden="true">
@@ -72,6 +73,14 @@ function LoadingSkeleton() {
           <div className={styles.skeletonLine} />
           <div className={styles.skeletonLine} />
           <div className={styles.skeletonLine} />
+        </div>
+      </div>
+      <div className={styles.skeletonTimeline}>
+        <div className={styles.skeletonHeading} />
+        <div className={styles.skeletonBlocks}>
+          {Array.from({ length: 6 }, (_, index) => (
+            <div key={index} className={styles.skeletonBlock} />
+          ))}
         </div>
       </div>
     </div>
@@ -135,12 +144,14 @@ function App() {
 
         {view !== undefined && (
           <>
-            <div className={busy ? styles.dimmed : undefined}>
-              <CurrentWeather
-                key={`${view.place.latitude},${view.place.longitude}`}
-                view={view}
-                headingRef={headingRef}
-              />
+            <div
+              key={`${view.place.latitude},${view.place.longitude}`}
+              className={[styles.data, busy ? styles.dimmed : null]
+                .filter(Boolean)
+                .join(' ')}
+            >
+              <CurrentWeather view={view} headingRef={headingRef} />
+              <HourlyTimeline view={view} />
             </div>
             <Attribution />
           </>

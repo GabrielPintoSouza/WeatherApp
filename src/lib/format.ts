@@ -1,4 +1,5 @@
-import type { Place } from '../types/weather.ts'
+import type { Place, WeatherPoint } from '../types/weather.ts'
+import { UNKNOWN_CONDITION } from './wmo.ts'
 
 export const EMPTY_VALUE = '—'
 
@@ -60,9 +61,38 @@ export function formatWind(value: number | null | undefined): string {
   return `${windFormatter.format(value)}\u00A0km/h`
 }
 
+function clampedPercent(value: number): number {
+  return Math.round(Math.min(100, Math.max(0, value)))
+}
+
 export function formatPercent(value: number | null | undefined): string {
   if (typeof value !== 'number' || !Number.isFinite(value)) return EMPTY_VALUE
-  return `${Math.round(Math.min(100, Math.max(0, value)))}%`
+  return `${clampedPercent(value)}%`
+}
+
+/**
+ * Full spoken name for one timeline hour (docs/UX.md §5). The visible item is
+ * compact; the condition and the missing-value wording live here.
+ */
+export function formatHourAccessibleName(
+  point: Pick<WeatherPoint, 'epochMs' | 'tempC' | 'rainChance' | 'condition'>,
+  timeZone: string,
+): string {
+  const temperature =
+    typeof point.tempC === 'number' && Number.isFinite(point.tempC)
+      ? `${temperatureFormatter.format(point.tempC)} degrees Celsius`
+      : 'temperature unavailable'
+  const rain =
+    typeof point.rainChance === 'number' && Number.isFinite(point.rainChance)
+      ? `${clampedPercent(point.rainChance)} percent chance of rain`
+      : 'chance of rain unavailable'
+
+  return [
+    formatHourLabel(point.epochMs, timeZone),
+    point.condition ?? UNKNOWN_CONDITION,
+    temperature,
+    rain,
+  ].join(', ')
 }
 
 /** `name, admin1, country`, skipping empty and consecutive duplicate segments. */

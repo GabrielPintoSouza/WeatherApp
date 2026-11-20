@@ -1,0 +1,69 @@
+.item {
+  display: flex;
+  flex: 0 0 4.5rem;
+  flex-direction: column;
+  width: 4.5rem;
+  padding: var(--space-2) var(--space-1);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 2px solid transparent;
+  border-radius: var(--radius-card);
+  text-align: center;
+  scroll-snap-align: start;
+}
+
+/*
+ * UX.md §5 wants 0.65 opacity and §8 wants AA contrast. Darker past text keeps
+ * both: the text and a 40% accent blend still clear 4.5:1 after the 0.65 blend.
+ */
+.past {
+  opacity: 0.65;
+}
+
+.past .hour {
+  color: var(--color-text);
+}
+
+.past .rain {
+  color: color-mix(in srgb, var(--color-accent) 40%, black);
+}
+
+.now {
+  border-top-color: var(--color-accent);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.hour {
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}
+
+.now .hour {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.nowLabel {
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.temperature {
+  font-weight: 600;
+}
+
+.rain {
+  color: var(--color-rain);
+  font-size: 0.8125rem;
+}

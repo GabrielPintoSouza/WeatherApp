@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import {
   EMPTY_VALUE,
+  formatHourAccessibleName,
   formatHourLabel,
   formatPercent,
   formatPlaceLabel,
@@ -28,6 +29,44 @@ describe('formatHourLabel', () => {
 
   it('keeps HH:mm for other hours', () => {
     expect(formatHourLabel(NOW, 'UTC')).toBe('19:00')
+  })
+})
+
+describe('formatHourAccessibleName', () => {
+  const hour = {
+    epochMs: NOW,
+    tempC: 10.8,
+    rainChance: 0,
+    condition: 'Partly cloudy',
+  }
+
+  it('combines the hour, condition, temperature, and rain chance', () => {
+    expect(formatHourAccessibleName(hour, 'UTC')).toBe(
+      '19:00, Partly cloudy, 11 degrees Celsius, 0 percent chance of rain',
+    )
+  })
+
+  it('uses the location timezone and the weekday at midnight', () => {
+    expect(formatHourAccessibleName({ ...hour, epochMs: 1793664000000 }, 'UTC')).toBe(
+      'Tue 00:00, Partly cloudy, 11 degrees Celsius, 0 percent chance of rain',
+    )
+  })
+
+  it('spells out missing measurements and the unknown condition', () => {
+    const sparse = { ...hour, tempC: null, rainChance: null, condition: null }
+
+    expect(formatHourAccessibleName(sparse, 'UTC')).toBe(
+      '19:00, Unknown conditions, temperature unavailable, chance of rain unavailable',
+    )
+  })
+
+  it('clamps the spoken rain chance to 0..100', () => {
+    expect(formatHourAccessibleName({ ...hour, rainChance: 140 }, 'UTC')).toContain(
+      '100 percent chance of rain',
+    )
+    expect(formatHourAccessibleName({ ...hour, rainChance: -5 }, 'UTC')).toContain(
+      '0 percent chance of rain',
+    )
   })
 })
 

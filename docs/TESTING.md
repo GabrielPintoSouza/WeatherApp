@@ -137,6 +137,7 @@ The `429` body was not captured. Mock it inline in MSW as `{ error: true, reason
 - [ ] Shows wind with one decimal only when needed.
 - [ ] Formats `null` rain chance as `—`, and clamps `-5`/`140` to `0%`/`100%`.
 - [ ] Adds a weekday prefix on midnight crossings (`Tue 00:00`).
+- [ ] Formats an hour's accessible name with spoken degrees and unavailable wording.
 - [ ] Builds the place label without duplicate segments (`New York, United States`).
 - [ ] Formats population compactly and omits it when absent.
 
@@ -203,8 +204,8 @@ Forecast:
 - [x] `SearchResults`: renders one button per place with `name, admin1, country`; focus lands on the heading; `onSelect` receives the right place.
 - [x] `CurrentWeather`: renders temperature, wind, rain chance, condition text, updated time in the location zone, and the estimated badge.
 - [x] `CurrentWeather`: `null` values render `—`.
-- [ ] `HourlyTimeline`: renders 48 items, marks "Now", mutes past items, exposes one accessible name per item.
-- [ ] `HourlyTimeline`: renders a partial notice when coverage is partial.
+- [x] `HourlyTimeline`: renders 48 items, marks "Now", mutes past items, exposes one accessible name per item.
+- [x] `HourlyTimeline`: renders a partial notice when coverage is partial.
 - [x] `Attribution`: visible Open-Meteo link, licence link, and `rel="noreferrer"`.
 - [x] `App`: idle empty state, choosing, success, and each error kind.
 
@@ -214,7 +215,7 @@ Forecast:
 - [x] Selection heading receives focus when the list appears.
 - [x] Results heading receives focus after a successful load.
 - [x] Status/error text is inside a live region.
-- [ ] Timeline is a labeled list and the scroll container is focusable.
+- [x] Timeline is a labeled list and the scroll container is focusable.
 - [ ] Refresh button exposes `aria-busy` during a request.
 
 Do not add an axe dependency in v1; the assertions above cover the intended behaviors. Revisit if component count grows.

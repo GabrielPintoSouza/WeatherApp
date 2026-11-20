@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { delay, http, HttpResponse } from 'msw'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -91,11 +91,30 @@ describe('App', () => {
 
     await loadLondon(user)
 
+    const heading = screen.getByRole('heading', {
+      name: 'London, England, United Kingdom',
+    })
+    expect(heading).toHaveFocus()
+    const card = screen.getByRole('region', {
+      name: 'London, England, United Kingdom',
+    })
+    expect(within(card).getByText('11 °C')).toBeInTheDocument()
+    expect(within(card).getByText('Partly cloudy')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Open-Meteo.com' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'CC BY 4.0' })).toBeInTheDocument()
+  })
+
+  it('shows the 48-hour timeline with attribution after a successful load', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    await loadLondon(user)
+
+    expect(screen.getByRole('heading', { name: '48-hour window' })).toBeInTheDocument()
     expect(
-      screen.getByRole('heading', { name: 'London, England, United Kingdom' }),
-    ).toHaveFocus()
-    expect(screen.getByText('11 °C')).toBeInTheDocument()
-    expect(screen.getByText('Partly cloudy')).toBeInTheDocument()
+      screen.getByRole('list', { name: 'Hourly weather, 48 hours' }),
+    ).toBeInTheDocument()
+    expect(screen.getAllByRole('listitem')).toHaveLength(48)
     expect(screen.getByRole('link', { name: 'Open-Meteo.com' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'CC BY 4.0' })).toBeInTheDocument()
   })
