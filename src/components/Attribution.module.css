@@ -2,3 +2,9 @@
   font-size: 0.875rem;
   color: var(--color-muted);
 }
+
+.attribution a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}

@@ -1,5 +1,6 @@
 .timeline {
   display: flex;
+  min-width: 0;
   flex-direction: column;
   gap: var(--space-2);
 }

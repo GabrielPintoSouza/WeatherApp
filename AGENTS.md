@@ -2,15 +2,16 @@
 
 ## Status
 
-- **Phase 6 complete.** React 19 + Vite 8 + TypeScript 7, npm, oxlint, Prettier, Vitest + Testing Library + MSW.
-- Search, selection, current conditions, attribution, and the 48-hour timeline are implemented. Refresh and resilience land in Phase 7 of `docs/ROADMAP.md`.
+- **Phase 7 complete.** React 19 + Vite 8 + TypeScript 7, npm, oxlint, Prettier, Vitest + Testing Library + MSW; 198 unit tests total.
+- Search, selection, current conditions, attribution, the 48-hour timeline, manual refresh, and the error/resilience states are implemented. Phase 8 hardening and documentation is next.
 - Phase 2 added `src/types/weather.ts`, `src/config.ts`, and the pure logic in `src/lib/`.
 - Phase 3 added `src/services/weatherApi.ts` and `src/services/cache.ts`, covered by MSW tests.
 - Phase 4 added `src/hooks/useWeather.ts` with the state machine, cancellation, refresh/retry, and coordinate validation.
 - Phase 5 added `src/components/` and the `App` state layouts, with focus management and a single live region.
-- Phase 6 added `HourlyTimeline`/`HourlyItem`, hour-bucket "Now" marking, reduced-motion-aware auto-scroll, accessible hour names, and the partial-coverage notice; 185 unit tests total.
+- Phase 6 added `HourlyTimeline`/`HourlyItem`, hour-bucket "Now" marking, reduced-motion-aware auto-scroll, accessible hour names, and the partial-coverage notice.
+- Phase 7 wired the refresh button (`aria-busy`, disabled state, focus return, no re-geocoding), verified the UI error matrix, completed the responsive and accessibility passes, and covered estimated/partial data plus unavailable `sessionStorage`.
 - Specification is written and uses **Open-Meteo**. `README.md` describes the product; `docs/` is the source of truth for behavior.
-- Docker is set up for development, demo, and the VS Code dev container (ADR-016). Building and running the images is the owner's step; see `docs/DEPLOYMENT.md`.
+- Docker is set up for development, demo, and the VS Code dev container (ADR-016). Building and running the images is the owner's step; the Phase 1.5 dev-container run is still an owner-side manual check; see `docs/DEPLOYMENT.md`.
 - Verify files and scripts before running anything. Update this section when the structure changes.
 
 ## Documents map

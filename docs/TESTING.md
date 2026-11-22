@@ -64,6 +64,8 @@ afterEach(() => vi.useRealTimers());
 
 `2026-11-02T19:00:00Z` is `current.time` in both forecast fixtures, so the 48-hour window is exactly 48 points.
 
+The UI timeout test fakes all timers and drives the form with `fireEvent` plus explicit timer advances: `userEvent` and `waitFor` polling cannot advance under Vitest's fake timers.
+
 - Never use `Date.now()` inside assertions; use the frozen value.
 - Reset the cache and MSW handlers between tests.
 
@@ -204,10 +206,15 @@ Forecast:
 - [x] `SearchResults`: renders one button per place with `name, admin1, country`; focus lands on the heading; `onSelect` receives the right place.
 - [x] `CurrentWeather`: renders temperature, wind, rain chance, condition text, updated time in the location zone, and the estimated badge.
 - [x] `CurrentWeather`: `null` values render `—`.
+- [x] `CurrentWeather`: refresh calls the handler and exposes disabled, `aria-busy`, and the "Refreshing…" label.
+- [x] `App`: refresh issues one forecast request, does not geocode, keeps stale data visible, announces the busy state, and returns focus to the button.
 - [x] `HourlyTimeline`: renders 48 items, marks "Now", mutes past items, exposes one accessible name per item.
 - [x] `HourlyTimeline`: renders a partial notice when coverage is partial.
 - [x] `Attribution`: visible Open-Meteo link, licence link, and `rel="noreferrer"`.
 - [x] `App`: idle empty state, choosing, success, and each error kind.
+- [x] `App`: 400, 429, 500, network, invalid JSON, timeout, and invalid coordinates produce the specified copy and retry action; a 400 body is never displayed.
+- [x] `App`: estimated badge and partial notice appear together for an incomplete response, with attribution still visible.
+- [x] `App`: search, selection, and refresh work when `sessionStorage` throws on access.
 
 ### 5.6 Accessibility assertions
 
@@ -216,7 +223,7 @@ Forecast:
 - [x] Results heading receives focus after a successful load.
 - [x] Status/error text is inside a live region.
 - [x] Timeline is a labeled list and the scroll container is focusable.
-- [ ] Refresh button exposes `aria-busy` during a request.
+- [x] Refresh button exposes `aria-busy` during a request.
 
 Do not add an axe dependency in v1; the assertions above cover the intended behaviors. Revisit if component count grows.
 

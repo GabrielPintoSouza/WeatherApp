@@ -88,24 +88,31 @@ function LoadingSkeleton() {
 }
 
 function App() {
-  const { state, search, selectPlace, retry } = useWeather()
+  const { state, search, selectPlace, refresh, retry } = useWeather()
   const headingRef = useRef<HTMLHeadingElement>(null)
+  const refreshRef = useRef<HTMLButtonElement>(null)
   const previousState = useRef(state)
   const view = visibleView(state)
   const busy = state.status === 'searching' || state.status === 'loading'
+  const refreshing = state.status === 'loading' && state.refreshing === true
+  const refreshDisabled = busy || state.status !== 'success'
   const announcement = announcementFor(state)
   const firstLoad = state.status === 'loading' && view === undefined
   const error = state.status === 'error' ? state.error : null
   const retryable = error !== null && RETRYABLE_ERRORS.has(error.kind)
 
   // Move focus to the place heading after a successful load (docs/UX.md §6).
-  // A refresh keeps focus on its own button, so skip that transition.
+  // A refresh keeps focus on its own button instead (docs/ARCHITECTURE.md §14).
   useEffect(() => {
     const before = previousState.current
     previousState.current = state
 
+    if (before.status === 'loading' && before.refreshing === true) {
+      if (state.status === 'success') refreshRef.current?.focus()
+      return
+    }
+
     if (state.status !== 'success') return
-    if (before.status === 'loading' && before.refreshing === true) return
     headingRef.current?.focus()
   }, [state])
 
@@ -150,7 +157,14 @@ function App() {
                 .filter(Boolean)
                 .join(' ')}
             >
-              <CurrentWeather view={view} headingRef={headingRef} />
+              <CurrentWeather
+                view={view}
+                headingRef={headingRef}
+                refreshButtonRef={refreshRef}
+                onRefresh={refresh}
+                refreshing={refreshing}
+                disabled={refreshDisabled}
+              />
               <HourlyTimeline view={view} />
             </div>
             <Attribution />

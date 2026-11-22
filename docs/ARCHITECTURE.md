@@ -380,7 +380,8 @@ cache.clear(): void
 
 - `searching` and `loading` with a previous view keep it on screen, dimmed, and keep `Attribution` visible.
 - `SearchResults` receives `places` and `onSelect`; it renders a labeled list of buttons with `{name}, {admin1}, {country}` and focuses its heading on arrival.
-- `CurrentWeather` receives the `WeatherView` and a ref to its place heading; `App` moves focus there after a successful load, except when the load is a refresh (the refresh button keeps focus).
+- `CurrentWeather` receives the `WeatherView`, a ref to its place heading, and the refresh control; `App` moves focus to the heading after a successful load, except when the load is a refresh (focus returns to the refresh button).
+- The refresh button stays rendered while stale data is visible, so its disabled, `aria-busy`, and spinner states are not hidden during the request.
 - `Attribution` is rendered whenever any weather data is visible, inside or directly under the data block.
 - Keep the footer or the area directly under the data for attribution; do not hide it on mobile.
 
@@ -418,7 +419,7 @@ No environment variables and no secrets.
 - Timeline is a `<ul>` with `aria-label="Hourly weather, 48 hours"`; each item is an `<li>`.
 - The scroll container is focusable (`tabIndex={0}`) with a visible focus ring and keyboard scrolling.
 - Icons are `aria-hidden="true"`; the condition text is always rendered.
-- Refresh uses `aria-busy` and an accessible label that changes between "Refresh" and "Refreshing".
+- Refresh uses `aria-busy`, stays disabled while any request is in flight, and has an accessible label that changes between "Refresh" and "Refreshing".
 
 ## 18. Out of bounds
 

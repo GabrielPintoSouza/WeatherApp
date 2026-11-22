@@ -1,7 +1,9 @@
 import { render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import userEvent from '@testing-library/user-event'
+import { describe, expect, it, vi } from 'vitest'
 
 import { mapWeather } from '../lib/mapWeather.ts'
+import { iconGlyph } from '../lib/wmo.ts'
 import { forecastLondon } from '../test/fixtures.ts'
 import type { Place, WeatherView } from '../types/weather.ts'
 import { CurrentWeather } from './CurrentWeather.tsx'
@@ -73,5 +75,41 @@ describe('CurrentWeather', () => {
     render(<CurrentWeather view={VIEW} />)
 
     expect(screen.queryByText('Estimated from hourly data')).not.toBeInTheDocument()
+  })
+
+  it('calls onRefresh from an enabled button', async () => {
+    const user = userEvent.setup()
+    const onRefresh = vi.fn()
+    render(<CurrentWeather view={VIEW} onRefresh={onRefresh} />)
+
+    await user.click(screen.getByRole('button', { name: 'Refresh' }))
+
+    expect(onRefresh).toHaveBeenCalledTimes(1)
+  })
+
+  it('disables the button and exposes a busy label during a refresh', () => {
+    const onRefresh = vi.fn()
+    const { rerender } = render(<CurrentWeather view={VIEW} onRefresh={onRefresh} />)
+
+    rerender(<CurrentWeather view={VIEW} onRefresh={onRefresh} refreshing disabled />)
+
+    const button = screen.getByRole('button', { name: 'Refreshing…' })
+    expect(button).toBeDisabled()
+    expect(button).toHaveAttribute('aria-busy', 'true')
+  })
+
+  it('does not render a refresh button without a handler', () => {
+    render(<CurrentWeather view={VIEW} />)
+
+    expect(screen.queryByRole('button', { name: /Refresh/ })).not.toBeInTheDocument()
+  })
+
+  it('keeps the glyph decorative while the condition text carries meaning', () => {
+    render(<CurrentWeather view={VIEW} />)
+
+    expect(
+      screen.getByText(iconGlyph(VIEW.current.icon, VIEW.current.isDay)),
+    ).toHaveAttribute('aria-hidden', 'true')
+    expect(screen.getByText('Partly cloudy')).toBeInTheDocument()
   })
 })

@@ -89,12 +89,12 @@ The provider uses two endpoints, so the spike must exercise both.
 
 ## Phase 7 — Refresh, resilience, and polish
 
-- [ ] Wire refresh with `aria-busy`, disabled state, and stale-data retention; confirm it does not re-geocode.
-- [ ] Verify 429, 400, 500, network, invalid JSON, timeout, and invalid-coordinate behavior in the UI.
-- [ ] Responsive pass at 320 px, 768 px, and 1280 px.
-- [ ] Accessibility pass over `UX.md` §8.
-- [ ] Add the estimated-current badge and the partial-data notice.
-- [ ] Handle `sessionStorage` disabled.
+- [x] Wire refresh with `aria-busy`, disabled state, and stale-data retention; confirm it does not re-geocode.
+- [x] Verify 429, 400, 500, network, invalid JSON, timeout, and invalid-coordinate behavior in the UI.
+- [x] Responsive pass at 320 px, 768 px, and 1280 px.
+- [x] Accessibility pass over `UX.md` §8.
+- [x] Add the estimated-current badge and the partial-data notice.
+- [x] Handle `sessionStorage` disabled.
 
 **Done when:** every state in `UX.md` is reachable and behaves as specified, with no console errors.
 

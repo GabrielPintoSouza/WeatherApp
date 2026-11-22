@@ -38,7 +38,7 @@ Single page, no routing. One screen at a time inside the same shell.
 | --- | --- |
 | `SearchBar` | Labeled text input, submit button, Enter support, disabled while a request is in flight |
 | `SearchResults` | Up to 5 place buttons with name, region, country, and population; focusable heading |
-| `CurrentWeather` | Place label, big temperature, icon, condition text, wind, rain chance, feels-like, updated time, estimated badge |
+| `CurrentWeather` | Place label, big temperature, icon, condition text, wind, rain chance, feels-like, updated time, estimated badge, refresh control with its busy state |
 | `HourlyTimeline` | Horizontal list of 48 items, "Now" marker, past/future styling, keyboard scrolling |
 | `HourlyItem` | Hour, icon, temperature, rain chance; accessible text for the whole item |
 | `StatusMessage` | Empty, loading, error, and partial-data notices |
@@ -82,7 +82,7 @@ Choose a location
 
 - First load (no previous view): skeleton blocks shaped like the current card and timeline; `aria-busy="true"` on the main region.
 - Search or selection with a previous view: keep the previous data visible and dim it slightly; the submit button shows progress. Do not replace it with a skeleton.
-- Refresh: keep the existing data visible, dim it slightly, show a spinner inside the refresh button, and announce **"Refreshing weather…"** in the live region.
+- Refresh: keep the existing data visible, dim it slightly, show a spinner inside the refresh button, and announce **"Refreshing weather…"** in the live region. The button is disabled, exposes `aria-busy="true"`, changes its label to **"Refreshing…"**, and receives focus again when the request finishes.
 
 ### 3.4 Success
 
@@ -157,22 +157,24 @@ Centralize user-facing strings in `src/copy.ts` only if reuse grows; inline cons
 | 480–900 px | Single column, card values in one row, timeline scrolls |
 | > 900 px | Centered content, max-width `72rem`; timeline shows as many items as fit and still scrolls |
 
-No horizontal page scroll at 320 px. Touch targets at least 44×44 px.
+No horizontal page scroll at 320 px. Touch targets at least 44×44 px, including the attribution links. The refresh control shares the card header and wraps below the place name when space is tight.
 
 ## 8. Accessibility checklist
 
-- [ ] Every input has a programmatic label.
-- [ ] Focus ring visible on all interactive elements.
-- [ ] Selection heading receives focus when results appear; results heading receives focus after a successful load.
-- [ ] Status changes announced in a single polite live region.
-- [ ] Errors announced politeness-only through the same live region; no duplicate `role="alert"`.
-- [ ] Icons are decorative (`aria-hidden`) and conditions are always text.
-- [ ] Timeline has a list role/label and each item has a full accessible name.
-- [ ] Refresh exposes `aria-busy` and an updated label.
-- [ ] Contrast: text ≥ 4.5:1; large text ≥ 3:1; muted past hours still pass.
-- [ ] Horizontal scroll container is keyboard-scrollable.
-- [ ] `prefers-reduced-motion` disables auto-scroll animation and spinners degrade gracefully.
-- [ ] Page has one `<h1>`; sections use `<h2>`.
+- [x] Every input has a programmatic label.
+- [x] Focus ring visible on all interactive elements.
+- [x] Selection heading receives focus when results appear; results heading receives focus after a successful load.
+- [x] Status changes announced in a single polite live region.
+- [x] Errors announced politeness-only through the same live region; no duplicate `role="alert"`.
+- [x] Icons are decorative (`aria-hidden`) and conditions are always text.
+- [x] Timeline has a list role/label and each item has a full accessible name.
+- [x] Refresh exposes `aria-busy` and an updated label.
+- [x] Contrast: text ≥ 4.5:1; large text ≥ 3:1; muted past hours still pass.
+- [x] Horizontal scroll container is keyboard-scrollable.
+- [x] `prefers-reduced-motion` disables auto-scroll animation and spinners degrade gracefully.
+- [x] Page has one `<h1>`; sections use `<h2>`.
+
+Phase 7 verified the contrast ratios on the light surface: muted text 5.83:1, past hour text 5.51:1, past rain text 4.75:1, accent 5.17:1, warning 5.02:1.
 
 ## 9. Visual tokens (v1)
 
