@@ -12,10 +12,11 @@ Test data for the API client, mappers, and window logic. These files are **not**
 | `forecast-nyc-dst.json` | Real capture | `America/New_York`, 24 local hours per date across the DST change |
 | `forecast-truncated.json` | Derived | The London capture trimmed to 10 hourly points, with three `null` measurements |
 | `forecast-error-400.json` | Real capture | `{"error":true,"reason":"Latitude must be in range of -90 to 90°. Given: 999.0."}` |
+| _no 429 fixture_ | Official rate-limiting guide | Body and headers documented in [`../API.md`](../API.md) §8; mock inline in MSW |
 
 All forecasts were captured on **2026-11-02** with `past_days=1&forecast_days=2`, so they span 2026-11-01 00:00 through 2026-11-03 23:00 local time. Freeze tests at `2026-11-02T19:00:00Z`; the 48-hour window is then exactly 48 points.
 
-The `429` body was never observed. Do not invent a fixture for it; mock it inline in MSW and classify by status.
+The `429` was never observed locally and no live limit was forced. Do not invent a fixture for it: the official rate-limiting guide supplies the documented example, and tests mock it inline while classifying by status only. See [`../DECISIONS.md`](../DECISIONS.md) ADR-018.
 
 ## Why there is no synthetic fixture anymore
 

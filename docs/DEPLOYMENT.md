@@ -145,10 +145,10 @@ Only `runtime` is deployed. It contains no Node, no `node_modules`, and no sourc
 
 ## 11. Definition of done
 
-- [ ] `npm run build`, `npm run lint`, and `npm run format:check` pass on the host.
+- [x] `npm run build`, `npm run lint`, and `npm run format:check` pass on the host (clean `npm ci`, 2026-11-28).
 - [ ] `--profile dev` serves with hot reload on `127.0.0.1:5173`.
 - [ ] `--profile demo` responds `200` on `127.0.0.1:8080` and reports `healthy`.
 - [ ] `index.html` is `no-cache`; `/assets/*` is cached for a year; gzip is on.
 - [ ] The CSP header is present and the browser console shows no violations.
 - [ ] The dev container opens the project as `node` and can run `npm run dev`.
-- [ ] `docs/DECISIONS.md` ADR-016 is still accurate.
+- [x] `docs/DECISIONS.md` ADR-016 is still accurate (unchanged in Phase 8).

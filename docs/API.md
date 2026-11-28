@@ -4,6 +4,7 @@ Official references:
 
 - Forecast: <https://open-meteo.com/en/docs>
 - Geocoding: <https://open-meteo.com/en/docs/geocoding-api>
+- Rate limiting: <https://github.com/open-meteo/open-meteo/blob/main/docs/api-rate-limiting.md>
 - Licence: <https://open-meteo.com/en/licence>
 - Terms: <https://open-meteo.com/en/terms>
 
@@ -26,11 +27,14 @@ The free tier is allowed for this project because it is non-commercial. Commerci
 
 | Window | Limit |
 | --- | --- |
-| Per minute | 600 calls |
-| Per hour | 5,000 calls |
-| Per day | 10,000 calls |
+| Per minute | 600 weighted calls |
+| Per hour | 5,000 weighted calls |
+| Per day | 10,000 weighted calls |
+| Per month | 300,000 weighted calls |
 
-A normal search costs **2 calls** (geocode + forecast); a refresh costs 1. The app stays far below the limits and must not poll.
+Limits apply together and are shared by requests from the same public IP. One HTTP request can cost more than one call: the documented weight is `max(1, (V / 10) × max(1, D / 14))`, where `V` counts requested variables (a variable in both `current` and `hourly` counts twice) and `D` is the number of days covered. This app's forecast asks for 10 `current` + 10 `hourly` variables over 3 local days, so it weighs 2 calls; geocoding weighs 1. A name search therefore costs about 3 weighted calls, a refresh 2. The app does not read `X-RateLimit-*` headers and must not poll.
+
+Separately, more than **5 concurrent HTTP requests per client** return `429 Too Many Requests` (`Too many concurrent requests`), even with quota remaining. The app sends requests sequentially per flow and never opens parallel API calls.
 
 ## 2. Search flow
 
@@ -290,17 +294,33 @@ if (!response.ok) {
 | --- | --- | --- | --- |
 | `200` without `results` | geocoding | No match | `location_not_found` |
 | `400` | either | Invalid parameter (e.g. out-of-range latitude) | `invalid_response` |
-| `429` | either | Rate limit exceeded | `rate_limited` |
+| `429` | either | Quota exhausted or too many concurrent requests | `rate_limited` |
 | `5xx` | either | Service failure | `server` |
 | network rejection | either | DNS/offline/CORS | `network` |
 | non-JSON `2xx` | either | Unexpected body | `invalid_response` |
 
-Verified bodies:
+Bodies and headers:
 
-- `400`: [`fixtures/forecast-error-400.json`](./fixtures/forecast-error-400.json)
-- `429`: **not captured** — the exact `reason` string is unverified. Classify by status only and read the body defensively.
+- `400`: verified in [`fixtures/forecast-error-400.json`](./fixtures/forecast-error-400.json).
+- `429`: documented by the official rate-limiting guide (2026-11-28); **not captured locally**. No live limit was forced to obtain it.
 
-Do not auto-retry any error. A manual retry is allowed.
+A quota rejection returns the usual JSON error body and may include `Retry-After` plus quota headers:
+
+```http
+HTTP/1.1 429 Too Many Requests
+Content-Type: application/json
+X-RateLimit-Limit: 600.0
+X-RateLimit-Remaining: 0.0
+X-RateLimit-Window: 60
+X-RateLimit-Reset: 1800000060
+Retry-After: 42
+
+{"error":true,"reason":"Minutely API request limit exceeded. Please try again in one minute."}
+```
+
+The `reason` also names hourly and daily limits; its wording is informational. A concurrency rejection instead uses `{"error":true,"reason":"Too many concurrent requests"}` and has **no** `Retry-After`. Read the body defensively in both cases. A temporarily overloaded service can return `503`, which the app maps to `server`.
+
+Classify by status only; never show `reason`, status codes, or headers to the user. Do not auto-retry any error. A manual retry is allowed. The app does not consume `Retry-After` in v1: the retry button just sends a new request (see `DECISIONS.md` ADR-018).
 
 ### Timeout and cancellation
 
@@ -329,7 +349,7 @@ Required, visible wherever weather data is shown:
 
 Plus a link to the licence (`https://open-meteo.com/en/licence`, CC BY 4.0). Implementation: `target="_blank"` with `rel="noreferrer"`. Do not move it to a separate page or hide it on small screens.
 
-## 11. Verification status (2026-11-02)
+## 11. Verification status (2026-11-02, updated 2026-11-28)
 
 Confirmed live while writing this document:
 
@@ -363,9 +383,19 @@ browser `fetch` sends. The cross-origin contract in §1 is unchanged.
 - [x] Geocoding with an unknown name → `200` with only `generationtime_ms`.
 - [x] Out-of-range latitude → `400` with the JSON error shape.
 
-Still not verified:
+### 429 documentation (2026-11-28)
 
-- [ ] `429` body and whether `Retry-After` is present. Do not force the rate
-      limit just to capture it.
+Confirmed from the official rate-limiting guide, not from a live error:
+
+- [x] Quota rejections return `429` with `{"error":true,"reason":"…"}`; the
+      reason names the minute, hour, or day window.
+- [x] `Retry-After` is present on quota rejections (seconds) and absent on
+      `Too many concurrent requests` rejections.
+- [x] `X-RateLimit-*` headers expose cost, limit, remaining quota, window, and
+      reset time; the app does not need them for status-only handling.
+- [x] No live `429` was forced. See §8 for the documented example.
+
+Still not verified live:
+
 - [ ] `precipitation_probability` null frequency outside Europe/US.
 - [ ] Whether the free tier ever responds without CORS headers under load.

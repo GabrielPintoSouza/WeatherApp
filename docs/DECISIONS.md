@@ -2,6 +2,14 @@
 
 Short ADR log. Newest entries go at the top. A decision that changes behavior must also update the affected spec document.
 
+## ADR-018 — 429 contract from documentation, no forced capture
+
+- **Date:** 2026-11-28
+- **Status:** Accepted
+- **Context:** `ROADMAP.md` Phase 8 asked for a captured `429` body and `Retry-After` behavior. Open-Meteo's official rate-limiting guide documents quota rejections (JSON `reason` naming the minute, hour, or day window, plus `Retry-After` and `X-RateLimit-*` headers) and concurrency rejections (`Too many concurrent requests`, without `Retry-After`). Forcing a live limit would abuse a shared free-tier IP and would not yield a stable fixture. The old UI copy, "Try again in a minute.", was inaccurate for hourly/daily and concurrency rejections.
+- **Decision:** Document the `429` contract from the official guide in `API.md` §§8/11 and the fixtures README; keep no `429` fixture and keep mocking it inline in MSW. Classify by HTTP status only, never show `reason` or quota headers, and never auto-retry. Do not consume `Retry-After` in v1: the manual Retry button just sends a new request. Change the `rate_limited` copy to "Open-Meteo is limiting requests right now. Try again shortly."
+- **Consequences:** The specification reflects official behavior rather than a local capture, and no rate limit was forced. Retry behaves the same for minute, hour, day, and concurrency rejections. A future auto-retry implementation must honor `Retry-After`, record a new decision, and add tests.
+
 ## ADR-017 — Feels-like and humidity in the domain model
 
 - **Date:** 2026-11-15

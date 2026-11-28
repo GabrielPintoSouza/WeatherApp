@@ -122,6 +122,15 @@ describe('forecast cache', () => {
     expect(getView(forecastKey(place))).toEqual(view)
   })
 
+  it('hydrates a forecast view from sessionStorage', () => {
+    sessionStorage.setItem(
+      forecastKey(place),
+      JSON.stringify({ savedAt: Date.now(), data: view }),
+    )
+
+    expect(getView(forecastKey(place))).toEqual(view)
+  })
+
   it('expires an entry after 10 minutes', () => {
     setView(forecastKey(place), view)
     vi.setSystemTime(NOW + CACHE_TTL_MS)

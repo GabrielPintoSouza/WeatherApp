@@ -24,7 +24,7 @@ import type {
 // User-facing copy from docs/UX.md §3.6. `aborted` is never shown.
 const ERROR_MESSAGES: Record<WeatherErrorKind, string> = {
   location_not_found: "We couldn't find that place. Check the spelling and try again.",
-  rate_limited: 'Open-Meteo is limiting requests right now. Try again in a minute.',
+  rate_limited: 'Open-Meteo is limiting requests right now. Try again shortly.',
   network: "Couldn't reach Open-Meteo. Check your connection.",
   server: 'Open-Meteo returned an error. Try again.',
   invalid_response: 'We received unexpected weather data. Try again.',

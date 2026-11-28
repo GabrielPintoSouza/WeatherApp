@@ -100,15 +100,15 @@ The provider uses two endpoints, so the spike must exercise both.
 
 ## Phase 8 — Hardening and documentation
 
-- [ ] Full test run and coverage review of the critical modules.
-- [ ] `npm run build`, `npm run lint`, `npm run test` pass from a clean install.
-- [ ] Manual check: search, selection, coordinate input, refresh, unknown city, offline, throttled network, mobile width, keyboard only.
-- [ ] Capture a `429` response once and update `API.md` §11 plus the fixtures table.
-- [ ] Update `AGENTS.md` with the real structure and commands.
-- [ ] Sync docs with any behavior change; add decisions for anything that diverged.
-- [ ] Confirm attribution and the licence link are visible on every data screen.
+- [x] Full test run and coverage review of the critical modules (203 tests; 95.62% statements, 92.87% branches, 100% functions).
+- [x] `npm run build`, `npm run lint`, `npm run format:check`, and `npm test` pass from a clean `npm ci`.
+- [ ] Manual check: search, selection, coordinate input, refresh, unknown city, offline, throttled network, mobile width, keyboard only — owner-side, still pending.
+- [x] Document the `429` contract from Open-Meteo's official rate-limiting guide in `API.md` §§8/11 and the fixtures table; do not force a live error.
+- [x] Update `AGENTS.md` with the real structure and commands.
+- [x] Sync docs with any behavior change; add decisions for anything that diverged (ADR-018).
+- [x] Confirm attribution and the licence link are visible on every data screen.
 
-**Done when:** the v1 definition of done in `PRD.md` §7 is fully checked.
+**Done when:** the v1 definition of done in `PRD.md` §7 is fully checked. The manual checklist above, the Phase 1.5 dev-container run, and the container checks in `DEPLOYMENT.md` §11 are owner-side and still open.
 
 ## Global definition of done (per task)
 

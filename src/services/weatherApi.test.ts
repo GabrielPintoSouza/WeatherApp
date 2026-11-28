@@ -100,6 +100,25 @@ describe('searchPlaces', () => {
     await expect(searchPlaces('Nowhere', signal())).resolves.toEqual([])
   })
 
+  it('keeps only results with valid ids, names, and coordinates', async () => {
+    server.use(
+      http.get(GEOCODING_URL, () =>
+        HttpResponse.json({
+          results: [
+            { id: 1, name: '', latitude: 0, longitude: 0 },
+            { id: 2, name: 'North Pole', latitude: 91, longitude: 0 },
+            { id: 3, name: 'East', latitude: 0, longitude: 181 },
+            { id: 4, name: 'Valid', latitude: 51.5, longitude: -0.1 },
+          ],
+        }),
+      ),
+    )
+
+    await expect(searchPlaces('Valid', signal())).resolves.toMatchObject([
+      { id: 4, name: 'Valid' },
+    ])
+  })
+
   it('rejects a results field that is not an array', async () => {
     server.use(http.get(GEOCODING_URL, () => HttpResponse.json({ results: 'London' })))
 
@@ -308,6 +327,21 @@ describe('fetchForecast', () => {
 
     await expect(
       fetchForecast({ ...place, latitude: 999 }, signal()),
+    ).rejects.toMatchObject({ kind: 'invalid_response' })
+    expect(called).toBe(false)
+  })
+
+  it('rejects an out-of-range longitude without a request', async () => {
+    let called = false
+    server.use(
+      http.get(FORECAST_URL, () => {
+        called = true
+        return HttpResponse.json(forecastLondon)
+      }),
+    )
+
+    await expect(
+      fetchForecast({ ...place, longitude: 181 }, signal()),
     ).rejects.toMatchObject({ kind: 'invalid_response' })
     expect(called).toBe(false)
   })

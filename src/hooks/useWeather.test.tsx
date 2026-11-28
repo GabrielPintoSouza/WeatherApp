@@ -76,6 +76,16 @@ describe('useWeather', () => {
     expect(counts).toEqual({ geocode: 0, forecast: 0 })
   })
 
+  it('ignores a query shorter than two characters', () => {
+    const counts = countRequests()
+    const { result } = renderHook(() => useWeather())
+
+    act(() => result.current.search(' L '))
+
+    expect(result.current.state).toEqual({ status: 'idle' })
+    expect(counts).toEqual({ geocode: 0, forecast: 0 })
+  })
+
   it('moves from idle to searching and then to choosing', async () => {
     server.use(
       http.get(GEOCODING_URL, async () => {

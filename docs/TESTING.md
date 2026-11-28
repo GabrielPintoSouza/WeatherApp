@@ -26,7 +26,6 @@ src/
     setup.ts        # jest-dom, MSW lifecycle, cleanup
     server.ts       # setupServer(...handlers)
     handlers.ts     # default geocoding + forecast handlers, per-test overrides
-    render.tsx      # render helper (no providers in v1)
   lib/
     coordinates.test.ts
     wmo.test.ts
@@ -85,7 +84,7 @@ Fixtures are read at runtime by `src/test/fixtures.ts` with `node:fs` and
 build context, so a JSON import would break `tsc -b` in the image build. See
 [`fixtures/README.md`](./fixtures/README.md) before editing them.
 
-The `429` body was not captured. Mock it inline in MSW as `{ error: true, reason: "Rate limit exceeded" }`; classify by status, not by `reason`.
+No `429` fixture exists: the body and headers are documented in [`API.md`](./API.md) §8 from Open-Meteo's official rate-limiting guide, with no live limit forced. Mock `429` inline in MSW (the tests use `{ error: true, reason: "Rate limit exceeded" }`) and classify by status only — never by `reason`, `Retry-After`, or `X-RateLimit-*` headers.
 
 ## 5. What to test
 
@@ -247,6 +246,10 @@ Focus on behavior, not a global percentage. Target:
 - Components: states and accessible names, not snapshots.
 
 No snapshot tests of full trees. No tests of implementation details (internal state names, CSS classes).
+
+### Coverage review (2026-11-28)
+
+`npm run test:coverage` passes 203 tests: statements 95.62% (437/457), branches 92.87% (326/351), functions 100% (96/96), lines 99.24% (393/396). All `lib/` modules reach 100% statements and branches; every documented error kind, cache path, and UI state is exercised. The remaining uncovered lines are defensive guards (pre-aborted signals, unreadable error bodies, impossible state transitions), not product states.
 
 ## 8. Rules
 

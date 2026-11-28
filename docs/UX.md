@@ -104,7 +104,7 @@ When `coverage === "partial"`, keep the card and render the hours that exist, fo
 | Kind | Copy | Action |
 | --- | --- | --- |
 | `location_not_found` | We couldn't find that place. Check the spelling and try again. | None; focus stays in the input |
-| `rate_limited` | Open-Meteo is limiting requests right now. Try again in a minute. | Retry button |
+| `rate_limited` | Open-Meteo is limiting requests right now. Try again shortly. | Retry button |
 | `network` | Couldn't reach Open-Meteo. Check your connection. | Retry button |
 | `server` | Open-Meteo returned an error. Try again. | Retry button |
 | `invalid_response` | We received unexpected weather data. Try again. | Retry button |

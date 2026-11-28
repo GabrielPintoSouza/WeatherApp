@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { delay, http, HttpResponse } from 'msw'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -219,7 +219,7 @@ describe('App', () => {
     await searchFor(user, 'London')
     expect(
       await screen.findByText(
-        'Open-Meteo is limiting requests right now. Try again in a minute.',
+        'Open-Meteo is limiting requests right now. Try again shortly.',
       ),
     ).toBeInTheDocument()
 
@@ -308,7 +308,8 @@ describe('App', () => {
     expect(heading).toBeInTheDocument()
     expect(screen.getByRole('status')).toHaveTextContent('Refreshing weather…')
 
-    expect(await screen.findByRole('button', { name: 'Refresh' })).toHaveFocus()
+    const refreshButton = await screen.findByRole('button', { name: 'Refresh' })
+    await waitFor(() => expect(refreshButton).toHaveFocus())
     expect(geocodeCalls).toBe(1)
     expect(forecastCalls).toBe(2)
   })
@@ -336,6 +337,8 @@ describe('App', () => {
     expect(
       screen.getByRole('heading', { name: 'London, England, United Kingdom' }),
     ).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Open-Meteo.com' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'CC BY 4.0' })).toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'Retry' }))
 
@@ -401,7 +404,7 @@ describe('App', () => {
     await choosePlace(user, 0)
     expect(
       await screen.findByText(
-        'Open-Meteo is limiting requests right now. Try again in a minute.',
+        'Open-Meteo is limiting requests right now. Try again shortly.',
       ),
     ).toBeInTheDocument()
 

@@ -2,14 +2,15 @@
 
 ## Status
 
-- **Phase 7 complete.** React 19 + Vite 8 + TypeScript 7, npm, oxlint, Prettier, Vitest + Testing Library + MSW; 198 unit tests total.
-- Search, selection, current conditions, attribution, the 48-hour timeline, manual refresh, and the error/resilience states are implemented. Phase 8 hardening and documentation is next.
+- **Phase 8 automated checks complete; owner-side manual checks pending.** React 19 + Vite 8 + TypeScript 7, npm, oxlint, Prettier, Vitest + Testing Library + MSW; 203 unit tests total.
+- Search, selection, current conditions, attribution, the 48-hour timeline, manual refresh, and the error/resilience states are implemented. The `429` contract comes from Open-Meteo's official rate-limiting guide (ADR-018); no live error was forced.
 - Phase 2 added `src/types/weather.ts`, `src/config.ts`, and the pure logic in `src/lib/`.
 - Phase 3 added `src/services/weatherApi.ts` and `src/services/cache.ts`, covered by MSW tests.
 - Phase 4 added `src/hooks/useWeather.ts` with the state machine, cancellation, refresh/retry, and coordinate validation.
 - Phase 5 added `src/components/` and the `App` state layouts, with focus management and a single live region.
 - Phase 6 added `HourlyTimeline`/`HourlyItem`, hour-bucket "Now" marking, reduced-motion-aware auto-scroll, accessible hour names, and the partial-coverage notice.
 - Phase 7 wired the refresh button (`aria-busy`, disabled state, focus return, no re-geocoding), verified the UI error matrix, completed the responsive and accessibility passes, and covered estimated/partial data plus unavailable `sessionStorage`.
+- Phase 8 reviewed coverage (95.62% statements, 92.87% branches, 100% functions), verified a clean `npm ci` plus build/lint/format:check/test, documented the `429`, and confirmed attribution on stale-data error screens. Browser/keyboard/offline/mobile and container checks remain owner-side.
 - Specification is written and uses **Open-Meteo**. `README.md` describes the product; `docs/` is the source of truth for behavior.
 - Docker is set up for development, demo, and the VS Code dev container (ADR-016). Building and running the images is the owner's step; the Phase 1.5 dev-container run is still an owner-side manual check; see `docs/DEPLOYMENT.md`.
 - Verify files and scripts before running anything. Update this section when the structure changes.
@@ -49,10 +50,11 @@ Do not add a dependency without a concrete need; record the reason in `docs/DECI
 
 Verified on the host (Node 24, npm 11):
 
+- `npm ci` — clean install from `package-lock.json` (used in the Phase 8 verification)
 - `npm run dev` — Vite dev server on http://localhost:5173
 - `npm run build` — `tsc -b && vite build` into `dist/`
 - `npm run lint` — oxlint
-- `npm run format` — Prettier write (`src/`, config, root Markdown)
+- `npm run format` — Prettier write (all paths except those in `.prettierignore`)
 - `npm run format:check` — Prettier check, used in review
 - `npm run preview` — serve the production build locally
 - `npm test` — Vitest single run

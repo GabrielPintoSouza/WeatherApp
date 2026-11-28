@@ -86,6 +86,13 @@ describe('HourlyTimeline', () => {
     expect(screen.getAllByRole('listitem')).toHaveLength(6)
     expect(screen.getByText(PARTIAL_NOTICE)).toBeInTheDocument()
   })
+
+  it('renders an empty partial timeline without scrolling', () => {
+    render(<HourlyTimeline view={{ ...VIEW, hours: [], coverage: 'partial' }} />)
+
+    expect(screen.queryAllByRole('listitem')).toHaveLength(0)
+    expect(screen.getByText(PARTIAL_NOTICE)).toBeInTheDocument()
+  })
 })
 
 describe('HourlyTimeline auto-scroll', () => {
