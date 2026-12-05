@@ -15,6 +15,23 @@ For the full specification, see the [`docs/`](docs/) directory. The entry point 
 - The weather outlook can be refreshed by the user.
 - Units are metric only: °C, km/h, mm, %.
 
+## Screenshots
+
+### Mobile
+
+<img width="376" height="560" alt="mobile1" src="https://github.com/user-attachments/assets/6bcb99e4-3cff-43e5-83e7-18fd78aac591" />
+
+<img width="376" height="560" alt="mobile2" src="https://github.com/user-attachments/assets/ac3ebe18-1155-4bba-8be1-a15bb91efe82" />
+
+<img width="376" height="560" alt="mobile3" src="https://github.com/user-attachments/assets/628c22b4-092c-4e69-976f-346aa759c4e4" />
+
+<img width="376" height="560" alt="mobile4" src="https://github.com/user-attachments/assets/87602c62-b9ab-4526-afc7-bf7db976c727" />
+
+### Desktop
+
+<img width="1017" height="623" alt="desktop" src="https://github.com/user-attachments/assets/bfbc9ada-d573-4841-bc5f-3835e4867381" />
+
+
 ## Running it
 
 The app is a static bundle; the container only packages it. Both paths need Node 24+ or Docker.
